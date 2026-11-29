@@ -174,14 +174,14 @@ export const SERVICES: ServicePillar[] = [
       },
       {
         title: '1,000 m² Central Warehouse',
-        desc: 'Stocked local storage in Maadi, Cairo featuring OEM X-ray tubes, generators, detectors, and ICU components.',
+        desc: 'Stocked local storage in Cairo featuring OEM X-ray tubes, generators, detectors, and ICU components.',
       },
       {
         title: 'Turnkey Rigging & Installation',
         desc: 'Comprehensive site planning, lead shielding construction, precision gantry levelling, and AEA certification.',
       },
     ],
-    badge: 'Maadi Central Warehouse',
+    badge: 'Cairo Central Warehouse',
     link: '/products',
     linkText: 'Explore Equipment Portfolio',
   },

@@ -60,7 +60,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: "Corrective Emergency Maintenance",
     subtitle: "Rapid-response emergency repair for critical hospital units",
     tag: "24/7 EMERGENCY REPAIR",
-    description: "When a Cath-Lab, CT, or X-ray system experiences failure, our mobile field engineering squad dispatches immediately with genuine spare parts from our Maadi Cairo warehouse.",
+    description: "When a Cath-Lab, CT, or X-ray system experiences failure, our mobile field engineering squad dispatches immediately with genuine spare parts from our Cairo warehouse.",
     details: [
       "Dedicated 24/7 technical hotline with direct senior engineer access",
       "Average response time under 2 hours in Greater Cairo, 4 hours nationwide",
@@ -80,11 +80,11 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: "spare-parts",
     title: "Centralized Spare Parts Warehouse",
-    subtitle: "Stocked inventory in Maadi, Cairo",
+    subtitle: "Stocked inventory in Cairo",
     tag: "PARTS & INVENTORY",
     description: "Eliminating long shipping delays, Nour Medical maintains Egypt's largest specialized inventory of OEM X-ray tubes, high-voltage generators, flat panel detectors, power supplies, and ICU components.",
     details: [
-      "Temperature and humidity-controlled warehouse in Maadi",
+      "Temperature and humidity-controlled warehouse in Cairo",
       "Genuine replacement parts for RadMedix, Innocare, Lonwin & major OEMs",
       "High-vacuum X-ray tube inserts, colimators & HV cables ready to ship",
       "Flat panel detector replacement modules with warranty",

@@ -18,5 +18,7 @@ describe('MaintenancePage Component', () => {
     expect(html).toContain('Engineering &amp; Maintenance Division');
     expect(html).toContain('UNIVERSAL MAINTENANCE SUPPORT');
     expect(html).toContain('Annual Maintenance Contracts');
+    expect(html).toContain('1,000 m² central parts facility in Cairo');
+    expect(html).not.toContain('Maadi');
   });
 });

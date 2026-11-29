@@ -19,10 +19,12 @@ describe('ServicesPage Component', () => {
     expect(html).toContain('Our Service Pillars');
     expect(html).toContain('Universal Multi-Vendor Maintenance');
     expect(html).toContain('Annual Maintenance Contracts (AMC)');
+    expect(html).toContain('1,000 m² central parts facility in Cairo');
+    expect(html).not.toContain('Maadi');
     expect(html.toLowerCase()).not.toContain('hospital furniture');
   });
 
-  it('renders ServicesPage in Arabic without hospital furniture', () => {
+  it('renders ServicesPage in Arabic without hospital furniture or Maadi warehouse label', () => {
     const html = renderToString(
       <LanguageProvider defaultLocale="ar">
         <MemoryRouter initialEntries={['/services']}>
@@ -31,6 +33,8 @@ describe('ServicesPage Component', () => {
       </LanguageProvider>
     );
 
+    expect(html).toContain('مستودع مركزي بمساحة ١٠٠٠ متر مربع في القاهرة');
+    expect(html).not.toContain('المعادي');
     expect(html).not.toContain('أثاث المستشفيات');
     expect(html).not.toContain('الأثاث الطبي');
   });

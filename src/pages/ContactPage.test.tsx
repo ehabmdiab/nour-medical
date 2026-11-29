@@ -22,6 +22,8 @@ describe('ContactPage Component', () => {
     expect(html).toContain('marketing@nourmedical.com');
     expect(html).toContain('Send an Inquiry');
     expect(html).toContain('Full Name');
+    expect(html).toContain('Mobile');
+    expect(html).not.toContain('WhatsApp');
     expect(html).not.toContain('Hospital Furniture');
   });
 
@@ -37,6 +39,8 @@ describe('ContactPage Component', () => {
     expect(html).toContain('رقم 30 شارع مصر حلوان الزراعي - المعادي - القاهرة');
     expect(html).toContain('mailto:marketing@nourmedical.com');
     expect(html).toContain('marketing@nourmedical.com');
+    expect(html).toContain('المحمول');
+    expect(html).not.toContain('واتساب');
     expect(html).not.toContain('الأثاث الطبي');
     expect(html).not.toContain('أثاث المستشفيات');
   });
