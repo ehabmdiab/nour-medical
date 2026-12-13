@@ -25,6 +25,8 @@ export const ContactPage: React.FC = () => {
     message: '',
   });
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -32,9 +34,37 @@ export const ContactPage: React.FC = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent): void => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) throw new Error(t('contact.formConfigError'));
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Website inquiry: ${formData.interest}`,
+          name: formData.name,
+          organization: formData.organization,
+          email: formData.email,
+          phone: formData.phone,
+          interest: formData.interest,
+          message: formData.message,
+        }),
+      });
+      const result: { success?: boolean } = await response.json();
+      if (!response.ok || !result.success) throw new Error(t('contact.formError'));
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : t('contact.formError'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -161,7 +191,6 @@ export const ContactPage: React.FC = () => {
                 <form
                   onSubmit={handleSubmit}
                   className="flex flex-col gap-6"
-                  noValidate
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
@@ -217,7 +246,7 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <div>
                       <label htmlFor="contact-phone" className="form-label">
-                        {t('contact.formPhone')}
+                        {t('contact.formPhone')} <span className="text-blue-medical">*</span>
                       </label>
                       <input
                         id="contact-phone"
@@ -227,6 +256,7 @@ export const ContactPage: React.FC = () => {
                         placeholder={t('contact.formPhonePlaceholder')}
                         value={formData.phone}
                         onChange={handleChange}
+                        required
                         autoComplete="tel"
                       />
                     </div>
@@ -234,7 +264,7 @@ export const ContactPage: React.FC = () => {
 
                   <div>
                     <label htmlFor="contact-interest" className="form-label">
-                      {t('contact.formInterest')}
+                      {t('contact.formInterest')} <span className="text-blue-medical">*</span>
                     </label>
                     <select
                       id="contact-interest"
@@ -242,6 +272,7 @@ export const ContactPage: React.FC = () => {
                       className="form-input cursor-pointer"
                       value={formData.interest}
                       onChange={handleChange}
+                      required
                     >
                       <option value="">{t('contact.formInterestPlaceholder')}</option>
                       {productOptions.map((opt) => (
@@ -251,6 +282,8 @@ export const ContactPage: React.FC = () => {
                       ))}
                     </select>
                   </div>
+
+                  <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
                   <div>
                     <label htmlFor="contact-message" className="form-label">
@@ -268,11 +301,16 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
 
+                  {submitError && (
+                    <p role="alert" className="font-body text-sm text-red-700">{submitError}</p>
+                  )}
+
                   <button
                     type="submit"
                     className="btn btn-primary self-start"
+                    disabled={isSubmitting}
                   >
-                    {t('contact.sendInquiry')}
+                    {isSubmitting ? t('contact.sending') : t('contact.sendInquiry')}
                   </button>
                 </form>
               )}

@@ -385,7 +385,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Parts Infrastructure — 1,000 m² Maadi Facility */}
+      {/* Parts Infrastructure — 1,400 m² Maadi Facility */}
       <section
         id="parts-infrastructure"
         ref={infraRef}

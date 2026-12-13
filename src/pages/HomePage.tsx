@@ -351,7 +351,6 @@ export const HomePage: React.FC = () => {
                   key={partner.id}
                   className="p-6 sm:p-8 bg-white border border-gray-light rounded-xl min-w-0"
                 >
-                  <div className="text-3xl mb-4">{partner.countryFlag}</div>
                   <h3 className="font-heading text-xl font-bold text-navy tracking-[-0.01em] mb-2 break-words">
                     {name}
                   </h3>

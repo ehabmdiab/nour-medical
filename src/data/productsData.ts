@@ -1,4 +1,4 @@
-export type ProductModality = 'mri' | 'ct' | 'dr' | 'cathlab' | 'carm';
+export type ProductModality = 'mri' | 'ct' | 'dr' | 'xray' | 'cathlab' | 'carm';
 
 export interface ProductSpec {
   label: string;
@@ -51,7 +51,8 @@ export const PRODUCT_CATEGORIES = [
   { id: 'all', label: 'All Modalities', labelAr: 'كافة الأجهزة' },
   { id: 'mri', label: 'MRI Systems', labelAr: 'الرنين المغناطيسي' },
   { id: 'ct', label: 'CT Scanners', labelAr: 'الأشعة المقطعية' },
-  { id: 'dr', label: 'X-Ray & DR', labelAr: 'الأشعة السينية والرقمية' },
+  { id: 'dr', label: 'Digital Radiography (DR)', labelAr: 'الأشعة الرقمية (DR)' },
+  { id: 'xray', label: 'X-Ray Systems', labelAr: 'أنظمة الأشعة السينية' },
   { id: 'cathlab', label: 'Cath-Lab', labelAr: 'قسطرة القلب والأوعية' },
   { id: 'carm', label: 'C-Arm', labelAr: 'أجهزة السي آرم والعمليات' },
 ] as const;
@@ -231,22 +232,22 @@ export const PRODUCTS_DATA: ProductItem[] = [
     featured: true,
   },
 
-  // ── 3. X-RAY & DR (أجهزة الأشعة السينية والرقمية) ─────────────────────
+  // ── 3. DIGITAL RADIOGRAPHY (DR) ────────────────────────────────────────
   {
     id: "digital-radiography-dr",
     category: "radiology",
-    categoryLabel: "X-Ray & DR Systems",
+    categoryLabel: "Digital Radiography (DR) Systems",
     modality: "dr",
-    modalityLabel: "X-Ray & DR",
-    modalityLabelAr: "الأشعة السينية والرقمية",
+    modalityLabel: "Digital Radiography (DR)",
+    modalityLabelAr: "الأشعة الرقمية (DR)",
     name: "Ceiling-Suspended & Floor-Mounted Digital Radiography (DR) Suites",
-    nameAr: "منظومة الأشعة السينية الرقمية المتكاملة (DR)",
+    nameAr: "منظومة الأشعة الرقمية (DR)",
     tagline: "Automated Motorized Auto-Tracking Suite with Dual Wireless CsI Detectors",
     taglineAr: "منظومة أشعة رقمية آلية الحركة بكواشف لاسلكية عالية الحساسية",
     overview: "Fully motorized digital radiography system with robotic auto-positioning, synchronized tube-detector tracking, and high-sensitivity Cesium Iodide (CsI) wireless flat panel detectors. Engineered to handle continuous patient traffic in hospital emergency departments, outpatient clinics, and orthopedic facilities throughout Egypt.",
     overviewAr: "منظومة تصوير إشعاعي رقمية متكاملة مدعومة بالتتبع الآلي المتزامن بين الأنبوبة والكاشف، وكواشف فوسفات السيزيوم (CsI) اللاسلكية فائقة الحساسية. مصممة لتحمل ضغط العمل المكثف في مستشفيات الطوارئ، العيادات الخارجية، ومراكز جراحة العظام في مصر.",
     description: "Fully automated high-frequency digital radiography suite featuring wireless CsI flat panel detectors, motorized synchronized positioning, and rapid PACS integration.",
-    descriptionAr: "منظومة أشعة سينية رقمية عالية التردد مؤتمتة بالكامل، مزودة بكواشف رقمية لاسلكية وتحريك آلي متزامن.",
+    descriptionAr: "منظومة تصوير رقمي مؤتمتة بالكامل، مزودة بكواشف لاسلكية وتحريك آلي متزامن.",
     mainTask: "General skeletal, chest, abdominal, and emergency orthopedic radiography.",
     mainTaskAr: "تصوير العظام، الصدر، البطن، وطوارئ الكسور والإصابات بدقة رقمية فورية.",
     supplier: "Radmedix (USA) / InnoCare (Taiwan)",
@@ -283,16 +284,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
       "المسالك والبطن: فحص الكلى والمسالك KUB وحالات البطن الحادة",
       "الأطفال: بروتوكولات مخصصة بجرعات إشعاعية متناهية الصغر لحماية الصغار",
     ],
-    image: `${BASE}images/products/dr-radmedix-usa.png`,
+    image: `${BASE}images/products/dr-innocare-taiwan-1.png`,
     gallery: [
-      {
-        src: `${BASE}images/products/dr-radmedix-usa.png`,
-        alt: "Radmedix USA Digital Radiography Acquisition & Display System",
-        altAr: "وحدة العرض والتحكم للأشعة الرقمية — أمريكا Radmedix",
-        agency: "USA — Radmedix",
-        agencyAr: "أمريكا — Radmedix",
-        countryFlag: "🇺🇸",
-      },
       {
         src: `${BASE}images/products/dr-innocare-taiwan-1.png`,
         alt: "InnoCare Taiwan Flat Panel DR Detector — Front View",
@@ -329,7 +322,90 @@ export const PRODUCTS_DATA: ProductItem[] = [
     featured: true,
   },
 
-  // ── 4. CATH-LAB (قسطرة القلب والأوعية الدموية) ─────────────────────────
+  // ── 4. X-RAY ────────────────────────────────────────────────────────────
+  {
+    id: "xray-systems",
+    category: "radiology",
+    categoryLabel: "X-Ray Systems",
+    modality: "xray",
+    modalityLabel: "X-Ray Systems",
+    modalityLabelAr: "أنظمة الأشعة السينية",
+    name: "X-Ray Radiography Systems",
+    nameAr: "أنظمة التصوير بالأشعة السينية",
+    tagline: "Radiography Solutions for Diagnostic Imaging Departments",
+    taglineAr: "حلول التصوير لقسم الأشعة التشخيصية",
+    overview: "X-ray radiography systems for routine diagnostic imaging in hospitals and medical centers. The gallery presents available room and equipment configurations.",
+    overviewAr: "أنظمة أشعة للتصوير التشخيصي الروتيني في المستشفيات والمراكز الطبية. تعرض الصور نماذج لتجهيزات الغرف وتكوينات الأجهزة المتاحة.",
+    description: "X-ray equipment for routine chest, skeletal, and diagnostic radiography workflows.",
+    descriptionAr: "أجهزة أشعة لفحوصات الصدر والعظام والتصوير التشخيصي الروتيني.",
+    mainTask: "Routine diagnostic radiography for chest, skeletal, and other examinations.",
+    mainTaskAr: "الفحوصات التشخيصية الروتينية للصدر والعظام ومختلف أجزاء الجسم.",
+    supplier: "Nour Medical",
+    country: "Egypt",
+    specs: [
+      { label: "Modality", value: "X-Ray Radiography", labelAr: "نوع التصوير", valueAr: "الأشعة السينية" },
+      { label: "Configurations", value: "Room-Based Radiography Systems", labelAr: "التكوينات", valueAr: "أنظمة أشعة داخل الغرف" },
+      { label: "Clinical Use", value: "Routine Diagnostic Imaging", labelAr: "الاستخدام الطبي", valueAr: "التصوير التشخيصي الروتيني" },
+    ],
+    features: [
+      "Radiography configurations for hospital and medical-center imaging rooms",
+      "Solutions for routine chest and skeletal examinations",
+      "Equipment options can be tailored to facility workflow and room requirements",
+    ],
+    featuresAr: [
+      "تكوينات مناسبة لغرف التصوير في المستشفيات والمراكز الطبية",
+      "حلول لفحوصات الصدر والعظام الروتينية",
+      "إمكانية اختيار التجهيزات بما يلائم سير العمل ومتطلبات الغرفة",
+    ],
+    clinicalApplications: [
+      "Chest and thoracic imaging",
+      "Skeletal and orthopedic examinations",
+      "Diagnostic radiography",
+    ],
+    clinicalApplicationsAr: [
+      "تصوير الصدر والقفص الصدري",
+      "فحوصات العظام والكسور",
+      "التصوير التشخيصي",
+    ],
+    image: `${BASE}images/products/dr-radmedix-usa.png`,
+    gallery: [
+      {
+        src: `${BASE}images/products/dr-radmedix-usa.png`,
+        alt: "Radmedix radiography acquisition and display system",
+        altAr: "نظام التحكم والعرض للأشعة من Radmedix",
+        agency: "USA — Radmedix",
+        agencyAr: "الولايات المتحدة — Radmedix",
+      },
+      {
+        src: `${BASE}images/products/xray-general-radiography-01.jpg`,
+        alt: "Radiography room with X-ray equipment",
+        altAr: "غرفة أشعة مجهزة بجهاز تصوير",
+      },
+      {
+        src: `${BASE}images/products/xray-general-radiography-02.jpg`,
+        alt: "Floor-mounted radiography system",
+        altAr: "نظام أشعة مثبت على الأرض",
+      },
+      {
+        src: `${BASE}images/products/xray-general-radiography-03.jpg`,
+        alt: "Clinical X-ray examination in progress",
+        altAr: "فحص سريري باستخدام الأشعة السينية",
+      },
+      {
+        src: `${BASE}images/products/xray-general-radiography-04.jpg`,
+        alt: "Radiography room and examination table",
+        altAr: "غرفة أشعة وطاولة الفحص",
+      },
+      {
+        src: `${BASE}images/products/xray-general-radiography-05.jpg`,
+        alt: "Radiography system in a diagnostic imaging room",
+        altAr: "نظام أشعة في غرفة تصوير تشخيصي",
+      },
+    ],
+    featured: true,
+  },
+
+  // ── 5. CATH-LAB (قسطرة القلب والأوعية الدموية) ─────────────────────────
   {
     id: "cath-lab-angiography",
     category: "radiology",

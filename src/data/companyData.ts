@@ -32,7 +32,7 @@ export const COMPANY_INFO = {
   medicalDirector: 'Dr. Gehan Awad',
   medicalDirectorImage: '',
   location: 'Maadi, Cairo, Egypt',
-  partsFacilityM2: 1000,
+  partsFacilityM2: 1400,
   totalPersonnel: 50,
   vision: 'To delight our customers by delivering an exceptional and elegant customer experience at the moments that matter.',
   mission: [
@@ -166,14 +166,14 @@ export const SERVICES: ServicePillar[] = [
     tag: 'Turnkey Supply & Inventory',
     headline: 'Advanced Modalities & Stocked Central Warehouse',
     description:
-      'Turnkey supply of diagnostic radiology systems, central sterilization suites, and genuine OEM spare parts backed by our 1,000 m² local storage facility.',
+      'Turnkey supply of diagnostic radiology systems, central sterilization suites, and genuine OEM spare parts backed by our 1,400 m² local storage facility.',
     highlights: [
       {
         title: 'Global OEM Supplier Network',
         desc: 'Authorized partner for leading medical OEMs in countries like the USA, China, and Taiwan (Radmedix, Angel, Lonwin, Sino Vision, InnoCare).',
       },
       {
-        title: '1,000 m² Central Warehouse',
+        title: '1,400 m² Central Warehouse',
         desc: 'Stocked local storage in Cairo featuring OEM X-ray tubes, generators, detectors, and ICU components.',
       },
       {

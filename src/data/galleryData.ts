@@ -301,6 +301,7 @@ export const GALLERY_DATA: GalleryItem[] = [
       `${BASE}images/doctors/symposium-dsc00652.jpg`,
       `${BASE}images/seminar/seminar-dsc00346.jpg`,
       `${BASE}images/doctors/symposium-session-02.jpg`,
+      `${BASE}images/gallery/suppliers/supplier-delegation-at-seminar.jpg`,
       `${BASE}images/seminar/seminar-dsc00370.jpg`,
       `${BASE}images/doctors/symposium-session-04.jpg`,
       `${BASE}images/doctors/symposium-session-05.jpg`,
@@ -352,6 +353,10 @@ export const GALLERY_DATA: GalleryItem[] = [
       },
       {
         src: `${BASE}images/doctors/symposium-session-02.jpg`,
+        caption: "VIP Clinical Leadership & Radiology Symposium — International Supplier Delegation",
+      },
+      {
+        src: `${BASE}images/gallery/suppliers/supplier-delegation-at-seminar.jpg`,
         caption: "VIP Clinical Leadership & Radiology Symposium — International Supplier Delegation",
       },
       {
@@ -540,6 +545,9 @@ export const GALLERY_DATA: GalleryItem[] = [
       `${BASE}images/seminar/seminar-dsc00749.jpg`,
       `${BASE}images/seminar/seminar-dsc00751.jpg`,
       `${BASE}images/seminar/seminar-dsc00754.jpg`,
+      `${BASE}images/gallery/suppliers/supplier-delegation-at-seminar.jpg`,
+      `${BASE}images/gallery/lonwin/lonwin-dsc00736.jpg`,
+      `${BASE}images/gallery/lonwin/lonwin-dsc00739.jpg`,
       `${BASE}images/seminar/seminar-dsc00760.jpg`,
       `${BASE}images/seminar/seminar-dsc00766.jpg`,
       `${BASE}images/seminar/seminar-dsc00779.jpg`,
@@ -548,6 +556,25 @@ export const GALLERY_DATA: GalleryItem[] = [
       `${BASE}images/seminar/seminar-dsc00786.jpg`,
       `${BASE}images/seminar/seminar-dsc00790.jpg`,
       `${BASE}images/seminar/seminar-dsc00791.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-02.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-04.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-05.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-06.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-07.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-08.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-09.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-10.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-11.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-12.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-13.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-14.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-15.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-16.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-17.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-18.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-19.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-20.jpg`,
+      `${BASE}images/seminar/seminar-speaker-additional-22.jpg`,
     ],
     imageDetails: [
       {
@@ -603,12 +630,24 @@ export const GALLERY_DATA: GalleryItem[] = [
         caption: "Nour Medical Company Scientific Seminar — 10 July 2025 (DSC00754)",
       },
       {
+        src: `${BASE}images/gallery/suppliers/supplier-delegation-at-seminar.jpg`,
+        caption: "Scientific Seminar — International Supplier Delegation",
+      },
+      {
+        src: `${BASE}images/gallery/lonwin/lonwin-dsc00736.jpg`,
+        caption: "Scientific Seminar — Lonwin Medical Vision & Mission Presentation",
+      },
+      {
+        src: `${BASE}images/gallery/lonwin/lonwin-dsc00739.jpg`,
+        caption: "Scientific Seminar — Lonwin Medical Research Collaboration Presentation",
+      },
+      {
         src: `${BASE}images/seminar/seminar-dsc00760.jpg`,
-        caption: "Nour Medical Company Scientific Seminar — 10 July 2025 (DSC00760)",
+        caption: "Scientific Seminar — Supplier Company Profile Presentation",
       },
       {
         src: `${BASE}images/seminar/seminar-dsc00766.jpg`,
-        caption: "Nour Medical Company Scientific Seminar — 10 July 2025 (DSC00766)",
+        caption: "Scientific Seminar — Supplier Manufacturing Center Presentation",
       },
       {
         src: `${BASE}images/seminar/seminar-dsc00779.jpg`,
@@ -620,7 +659,7 @@ export const GALLERY_DATA: GalleryItem[] = [
       },
       {
         src: `${BASE}images/seminar/seminar-dsc00784.jpg`,
-        caption: "Nour Medical Company Scientific Seminar — 10 July 2025 (DSC00784)",
+        caption: "Scientific Seminar — Supplier Technical Presentation on CT Imaging",
       },
       {
         src: `${BASE}images/seminar/seminar-dsc00786.jpg`,
@@ -633,6 +672,82 @@ export const GALLERY_DATA: GalleryItem[] = [
       {
         src: `${BASE}images/seminar/seminar-dsc00791.jpg`,
         caption: "Nour Medical Company Scientific Seminar — 10 July 2025 (DSC00791)",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-02.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-04.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-05.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-06.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-07.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-08.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-09.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-10.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-11.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-12.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-13.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-14.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-15.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-16.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-17.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-18.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-19.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-20.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
+      },
+      {
+        src: `${BASE}images/seminar/seminar-speaker-additional-22.jpg`,
+        caption: "Nour Medical Scientific Seminar — Lecturer & Speaker Photo",
       },
     ],
     date: "10 July 2025",

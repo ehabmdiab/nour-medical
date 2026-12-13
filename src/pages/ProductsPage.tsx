@@ -234,9 +234,6 @@ export const ProductsPage: React.FC = () => {
 
                       {activeGalleryItem?.agency && (
                         <span className="py-1.5 px-3 rounded-full bg-orange-accent text-white font-body text-xs font-bold shadow-sm flex items-center gap-1.5 max-w-full">
-                          {activeGalleryItem.countryFlag && (
-                            <span>{activeGalleryItem.countryFlag}</span>
-                          )}
                           <span>
                             {isAr
                               ? activeGalleryItem.agencyAr
@@ -279,9 +276,6 @@ export const ProductsPage: React.FC = () => {
                                       : "bg-white text-navy border border-gray-light hover:border-orange-accent"
                                   }`}
                                 >
-                                  {group.countryFlag && (
-                                    <span>{group.countryFlag}</span>
-                                  )}
                                   <span>{isAr ? group.labelAr : group.label}</span>
                                 </button>
                               );
@@ -316,11 +310,6 @@ export const ProductsPage: React.FC = () => {
                                     alt={isAr ? item.altAr : item.alt}
                                     className="w-full h-full object-contain"
                                   />
-                                  {item.countryFlag && (
-                                    <span className="absolute bottom-0.5 right-1 text-[12px] leading-none">
-                                      {item.countryFlag}
-                                    </span>
-                                  )}
                                 </button>
                               );
                             })}
@@ -454,9 +443,6 @@ export const ProductsPage: React.FC = () => {
                             <span
                               className={`absolute top-4 ${isAr ? "left-4" : "right-4"} py-1.5 px-3.5 rounded-full bg-orange-accent text-white font-body text-xs font-bold shadow-sm flex items-center gap-1.5`}
                             >
-                              {activeModalItem.countryFlag && (
-                                <span>{activeModalItem.countryFlag}</span>
-                              )}
                               <span>
                                 {isAr
                                   ? activeModalItem.agencyAr
@@ -474,9 +460,6 @@ export const ProductsPage: React.FC = () => {
                                 <div key={group.agencyKey} className="min-w-0 flex-1 sm:min-w-[140px]">
                                   {group.hasAgency && (
                                     <div className="font-body text-xs font-bold text-navy mb-2 flex items-center gap-1.5">
-                                      {group.countryFlag && (
-                                        <span>{group.countryFlag}</span>
-                                      )}
                                       <span>
                                         {isAr ? group.labelAr : group.label}
                                       </span>

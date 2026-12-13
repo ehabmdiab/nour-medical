@@ -19,7 +19,7 @@ describe('ServicesPage Component', () => {
     expect(html).toContain('Our Service Pillars');
     expect(html).toContain('Universal Multi-Vendor Maintenance');
     expect(html).toContain('Annual Maintenance Contracts (AMC)');
-    expect(html).toContain('1,000 m² central parts facility in Cairo');
+    expect(html).toContain('1,400 m² central parts facility in Cairo');
     expect(html).not.toContain('Maadi');
     expect(html.toLowerCase()).not.toContain('hospital furniture');
   });
@@ -33,7 +33,7 @@ describe('ServicesPage Component', () => {
       </LanguageProvider>
     );
 
-    expect(html).toContain('مستودع مركزي بمساحة ١٠٠٠ متر مربع في القاهرة');
+    expect(html).toContain('مستودع مركزي بمساحة ١٤٠٠ متر مربع في القاهرة');
     expect(html).not.toContain('المعادي');
     expect(html).not.toContain('أثاث المستشفيات');
     expect(html).not.toContain('الأثاث الطبي');
