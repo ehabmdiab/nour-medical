@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { PageLayout } from './components/templates/PageLayout';
 import { HomePage } from './pages/HomePage';
@@ -22,8 +22,17 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
-export const App: React.FC = () => {
+const RoutedApp: React.FC = () => {
   const [showLoader, setShowLoader] = useState<boolean>(true);
+  const { pathname } = useLocation();
+  const previousPathname = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPathname.current !== pathname) {
+      previousPathname.current = pathname;
+      setShowLoader(true);
+    }
+  }, [pathname]);
 
   const handleLoaderComplete = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -41,29 +50,33 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <LanguageProvider>
-      <LoaderContext.Provider value={showLoader}>
-        <Router basename={import.meta.env.BASE_URL}>
-          {showLoader && <Cinematic3DLoader onComplete={handleLoaderComplete} />}
-          <ScrollToTop />
-          <PageLayout>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/products" element={<ProductsPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/maintenance" element={<Navigate to="/services#maintenance" replace />} />
-              <Route path="/clients" element={<ClientsPage />} />
-              <Route path="/suppliers" element={<SuppliersPage />} />
-              <Route path="/partners" element={<SuppliersPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-            </Routes>
-          </PageLayout>
-        </Router>
-      </LoaderContext.Provider>
-    </LanguageProvider>
+    <LoaderContext.Provider value={showLoader}>
+      {showLoader && <Cinematic3DLoader onComplete={handleLoaderComplete} />}
+      <ScrollToTop />
+      <PageLayout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/maintenance" element={<Navigate to="/services#maintenance" replace />} />
+          <Route path="/clients" element={<ClientsPage />} />
+          <Route path="/suppliers" element={<SuppliersPage />} />
+          <Route path="/partners" element={<SuppliersPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+        </Routes>
+      </PageLayout>
+    </LoaderContext.Provider>
   );
 };
+
+export const App: React.FC = () => (
+  <LanguageProvider>
+    <Router basename={import.meta.env.BASE_URL}>
+      <RoutedApp />
+    </Router>
+  </LanguageProvider>
+);
 
 export default App;
