@@ -7,7 +7,6 @@ import {
   Sparkles,
   X,
   ChevronRight,
-  ShieldCheck,
   Building2,
   Calendar,
   RotateCcw,
@@ -456,10 +455,10 @@ export const FloatingUniverseGallery: React.FC = () => {
                   <Calendar size={18} className="text-orange-accent" />
                   <span><strong>{t('home.archiveModalYear')}</strong> {selectedItem.year}</span>
                 </div>
-                {selectedItem.supplier && (
+                {['sem-symposium-delegates', 'sem-exhibition-show'].includes(selectedItem.id) && selectedItem.supplier && (
                   <div className="flex items-center gap-2.5 text-navy text-base">
-                    <ShieldCheck size={18} className="text-orange-accent" />
-                    <span><strong>{t('home.archiveModalSupplier')}</strong> {selectedItem.supplier}</span>
+                    <Building2 size={18} className="text-orange-accent" />
+                    <span><strong>{t('home.archiveModalSupplierCompany')}</strong> {selectedItem.supplier}</span>
                   </div>
                 )}
               </div>

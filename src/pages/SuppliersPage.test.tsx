@@ -43,15 +43,15 @@ describe('SuppliersPage Component', () => {
     expect(html).toContain('Click image for details');
     expect(html).toContain('<dialog');
 
-    // Verify overflowing image sets (Angel 8 devices, Radmedix 4 devices) render as carousels
+    // Verify overflowing image sets (Angel 7 devices, Radmedix 4 devices) render as carousels
     expect(html).toContain('aria-roledescription="carousel"');
-    expect(html).toContain('aria-label="1 of 8"');
-    expect(html).toContain('aria-label="8 of 8"');
+    expect(html).toContain('aria-label="1 of 7"');
+    expect(html).toContain('aria-label="7 of 7"');
     expect(html).toContain('aria-label="1 of 4"');
     expect(html).toContain('aria-label="4 of 4"');
     expect(html).toContain('angel-u-arm-dr.jpg');
     expect(html).toContain('angel-mammography.jpg');
-    expect(html).toContain('angel-surgical-c-arm.jpg');
+    expect(html).not.toContain('angel-surgical-c-arm.jpg');
     expect(html).toContain('angel-mobile-dr.jpg');
     expect(html).toContain('angel-floor-dr.jpg');
     expect(html).toContain('angel-ceiling-dr.jpg');
@@ -63,7 +63,7 @@ describe('SuppliersPage Component', () => {
     expect(html).toContain('radmedix-tablet-pacs.png');
 
     // Verify SinoVision Alpha CT 5-slide carousel
-    expect(html).toContain('Sino Vision (SinoVision Medical Technology)');
+    expect(html).toContain('SinoVision');
     expect(html).not.toContain('Senno Vision');
     expect(html).toContain('aria-label="1 of 5"');
     expect(html).toContain('aria-label="5 of 5"');
@@ -107,7 +107,7 @@ describe('SuppliersPage Component', () => {
     expect(html).toContain('شريحة 1 من 4');
     expect(html).toContain('شريحة 1 من 5');
     expect(html).toContain('شريحة 5 من 5');
-    expect(html).toContain('سينو فيجن (Sino Vision)');
+    expect(html).toContain('سينو فيجن (SinoVision)');
     expect(html).not.toContain('Senno Vision');
     expect(html).toContain('جهاز الأشعة المقطعية SinoVision Alpha CT (٦٤ مقطعاً)');
     expect(html).toContain('التصميم الجانبي فائق النحافة لكاشف إينوكير المسطح');

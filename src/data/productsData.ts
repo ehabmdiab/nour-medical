@@ -49,11 +49,11 @@ const BASE = import.meta.env.BASE_URL || '/';
 
 export const PRODUCT_CATEGORIES = [
   { id: 'all', label: 'All Modalities', labelAr: 'كافة الأجهزة' },
+  { id: 'cathlab', label: 'Cath-Lab', labelAr: 'قسطرة القلب والأوعية' },
   { id: 'mri', label: 'MRI Systems', labelAr: 'الرنين المغناطيسي' },
   { id: 'ct', label: 'CT Scanners', labelAr: 'الأشعة المقطعية' },
   { id: 'dr', label: 'Digital Radiography (DR)', labelAr: 'الأشعة الرقمية (DR)' },
   { id: 'xray', label: 'X-Ray Systems', labelAr: 'أنظمة الأشعة السينية' },
-  { id: 'cathlab', label: 'Cath-Lab', labelAr: 'قسطرة القلب والأوعية' },
   { id: 'carm', label: 'C-Arm', labelAr: 'أجهزة السي آرم والعمليات' },
 ] as const;
 
@@ -220,14 +220,6 @@ export const PRODUCTS_DATA: ProductItem[] = [
         alt: "64 / 128-Slice Multi-Slice Volumetric CT Scanner",
         altAr: "جهاز الأشعة المقطعية متعدد المقاطع (64 / 128 شريحة)",
       },
-      {
-        src: `${BASE}images/products/angel-wr-3d-system.jpg`,
-        alt: "Angel WR-3D Weight-Bearing 3D Cone-Beam CT System",
-        altAr: "جهاز التصوير المقطعي ثلاثي الأبعاد أثناء الوقوف WR-3D — الصين Angel",
-        agency: "China — Angel",
-        agencyAr: "الصين — Angel",
-        countryFlag: "🇨🇳",
-      },
     ],
     featured: true,
   },
@@ -284,8 +276,15 @@ export const PRODUCTS_DATA: ProductItem[] = [
       "المسالك والبطن: فحص الكلى والمسالك KUB وحالات البطن الحادة",
       "الأطفال: بروتوكولات مخصصة بجرعات إشعاعية متناهية الصغر لحماية الصغار",
     ],
-    image: `${BASE}images/products/dr-innocare-taiwan-1.png`,
+    image: `${BASE}images/products/dr-radmedix-usa.png`,
     gallery: [
+      {
+        src: `${BASE}images/products/dr-radmedix-usa.png`,
+        alt: "Radmedix radiography acquisition and display system",
+        altAr: "نظام التحكم والعرض للأشعة من Radmedix",
+        agency: "USA — Radmedix",
+        agencyAr: "الولايات المتحدة — Radmedix",
+      },
       {
         src: `${BASE}images/products/dr-innocare-taiwan-1.png`,
         alt: "InnoCare Taiwan Flat Panel DR Detector — Front View",
@@ -367,14 +366,15 @@ export const PRODUCTS_DATA: ProductItem[] = [
       "فحوصات العظام والكسور",
       "التصوير التشخيصي",
     ],
-    image: `${BASE}images/products/dr-radmedix-usa.png`,
+    image: `${BASE}images/products/angel-wr-3d-system.jpg`,
     gallery: [
       {
-        src: `${BASE}images/products/dr-radmedix-usa.png`,
-        alt: "Radmedix radiography acquisition and display system",
-        altAr: "نظام التحكم والعرض للأشعة من Radmedix",
-        agency: "USA — Radmedix",
-        agencyAr: "الولايات المتحدة — Radmedix",
+        src: `${BASE}images/products/angel-wr-3d-system.jpg`,
+        alt: "Angel WR-3D Weight-Bearing 3D Cone-Beam CT System",
+        altAr: "جهاز التصوير المقطعي ثلاثي الأبعاد أثناء الوقوف WR-3D — الصين Angel",
+        agency: "China — Angel",
+        agencyAr: "الصين — Angel",
+        countryFlag: "🇨🇳",
       },
       {
         src: `${BASE}images/products/xray-general-radiography-01.jpg`,

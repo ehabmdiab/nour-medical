@@ -24,8 +24,9 @@ export const COMPANY_INFO = {
   chairman: 'Eng. El Sayed Awad',
   chairmanTitle: 'Chairman & CEO',
   chairmanImage: `${BASE}images/team/eng-sayed-awad.jpg`,
-  financeDirector: 'Dr. Gehan Awad',
+  financeDirector: 'Prof. Gehan Awad',
   financeDirectorTitle: 'Director of Fin. & Admin',
+  financeDirectorImage: `${BASE}images/team/dr-gehan-awad-portrait.png`,
   generalManager: 'Eng. Ahmed Hafez',
   generalManagerTitle: 'General Manager',
   generalManagerImage: `${BASE}images/team/eng-ahmed-hafez.jpg`,
@@ -170,7 +171,7 @@ export const SERVICES: ServicePillar[] = [
     highlights: [
       {
         title: 'Global OEM Supplier Network',
-        desc: 'Authorized partner for leading medical OEMs in countries like the USA, China, and Taiwan (Radmedix, Angel, Lonwin, Sino Vision, InnoCare).',
+        desc: 'Authorized partner for leading medical OEMs in countries like the USA, China, and Taiwan (Radmedix, Angel, Lonwin, SinoVision, InnoCare).',
       },
       {
         title: '1,400 m² Central Warehouse',
@@ -397,18 +398,6 @@ export const SUPPLIER_PARTNERS: SupplierPartner[] = [
           'منصة ماموجرافي رقمية متكاملة مزودة بنظام ضغط مريح وتحكم مزدوج بالقدم لتقديم صور عالية الدقة بأقل جرعة إشعاعية.',
       },
       {
-        id: 'angel-surgical-c-arm',
-        name: 'Angel Mobile Surgical C-Arm',
-        nameAr: 'جهاز الأشعة الجراحي المتنقل C-Arm من أنجيل',
-        category: 'Intraoperative C-Arm',
-        categoryAr: 'التصوير الجراحي C-Arm',
-        image: `${BASE}images/products/angel-surgical-c-arm.jpg`,
-        shortDescription:
-          'Flat-panel mobile surgical C-arm paired with a dual-monitor workstation for crisp real-time orthopedic, spine, and trauma fluoroscopy.',
-        shortDescriptionAr:
-          'جهاز C-Arm جراحي متنقل بلوح مسطح ومحطة عمل بشاشتين لمتابعة العمليات الجراحية والعظام والعمود الفقري لحظياً بوضوح فائق.',
-      },
-      {
         id: 'angel-mobile-dr',
         name: 'Angel Mobile Digital Radiography (QOMO / MTP)',
         nameAr: 'جهاز الأشعة الرقمية المتنقل (QOMO / MTP)',
@@ -472,8 +461,8 @@ export const SUPPLIER_PARTNERS: SupplierPartner[] = [
   },
   {
     id: 'sinovision',
-    name: 'Sino Vision (SinoVision Medical Technology)',
-    nameAr: 'سينو فيجن (Sino Vision)',
+    name: 'SinoVision',
+    nameAr: 'سينو فيجن (SinoVision)',
     country: 'China',
     countryAr: 'الصين',
     countryFlag: '🇨🇳',

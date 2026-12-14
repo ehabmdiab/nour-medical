@@ -1,12 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
   Wrench,
   Package,
   ShieldCheck,
   CheckCircle2,
   PhoneCall,
+  X,
 } from 'lucide-react';
 import { COMPANY_CONTACT } from '../data/companyData';
 import { useReveal } from '../hooks/useReveal';
@@ -14,6 +16,11 @@ import { useLanguage } from '../i18n';
 
 export const ServicesPage: React.FC = () => {
   const { t } = useLanguage();
+  const [selectedAmcImage, setSelectedAmcImage] = useState<{
+    images: string[];
+    index: number;
+    alt: string;
+  } | null>(null);
   const { ref: overviewRef, visible: overviewVisible } = useReveal();
   const { ref: maintenanceRef, visible: maintenanceVisible } = useReveal();
   const { ref: amcRef, visible: amcVisible } = useReveal();
@@ -22,6 +29,27 @@ export const ServicesPage: React.FC = () => {
   const { ref: philosophyRef, visible: philosophyVisible } = useReveal();
 
   const location = useLocation();
+
+  useEffect(() => {
+    if (!selectedAmcImage) return;
+    const closeOnEscape = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setSelectedAmcImage(null);
+      if (event.key === 'ArrowLeft') {
+        setSelectedAmcImage((current) => current && ({
+          ...current,
+          index: (current.index - 1 + current.images.length) % current.images.length,
+        }));
+      }
+      if (event.key === 'ArrowRight') {
+        setSelectedAmcImage((current) => current && ({
+          ...current,
+          index: (current.index + 1) % current.images.length,
+        }));
+      }
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [selectedAmcImage]);
 
   useEffect(() => {
     if (location.hash) {
@@ -79,26 +107,57 @@ export const ServicesPage: React.FC = () => {
       title: t('maintenance.amcCathLabTitle'),
       badge: t('maintenance.amcModalityLabel'),
       description: t('maintenance.amcCathLabDesc'),
+      images: [
+        'images/services/cath-lab/cath-lab-01.png',
+        'images/services/cath-lab/cath-lab-02.png',
+        'images/services/cath-lab/cath-lab-03.png',
+        'images/services/cath-lab/cath-lab-04.png',
+        'images/services/cath-lab/cath-lab-05.png',
+      ],
     },
     {
       title: t('maintenance.amcCArmTitle'),
       badge: t('maintenance.amcModalityLabel'),
       description: t('maintenance.amcCArmDesc'),
+      images: [
+        'images/services/c-arm/c-arm-01.png',
+        'images/services/c-arm/c-arm-02.png',
+        'images/services/cath-lab/cath-lab-05.png',
+      ],
     },
     {
       title: t('maintenance.amcDrTitle'),
       badge: t('maintenance.amcModalityLabel'),
       description: t('maintenance.amcDrDesc'),
+      images: [
+        'images/products/dr-radmedix-usa.png',
+        'images/products/dr-innocare-taiwan-1.png',
+        'images/products/dr-innocare-taiwan-2.png',
+        'images/products/dr-innocare-taiwan-3.png',
+        'images/products/dr-innocare-taiwan-4.png',
+      ],
     },
     {
       title: t('maintenance.amcCtTitle'),
       badge: t('maintenance.amcModalityLabel'),
       description: t('maintenance.amcCtDesc'),
+      images: [
+        'images/services/ct-scanner/ct-scanner-01.png',
+        'images/services/ct-scanner/ct-scanner-02.png',
+        'images/services/ct-scanner/ct-scanner-03.png',
+        'images/services/ct-scanner/ct-scanner-04.png',
+      ],
     },
     {
       title: t('maintenance.amcMriTitle'),
       badge: t('maintenance.amcModalityLabel'),
       description: t('maintenance.amcMriDesc'),
+      images: [
+        'images/services/mri/mri-01.png',
+        'images/services/mri/mri-02.png',
+        'images/services/mri/mri-03.png',
+        'images/services/mri/mri-04.png',
+      ],
     },
   ];
 
@@ -334,6 +393,30 @@ export const ServicesPage: React.FC = () => {
                 <p className="font-body text-base leading-relaxed text-navy m-0 break-words">
                   {sys.description}
                 </p>
+                {sys.images.length > 0 && (
+                  <div className="mt-4 flex flex-nowrap gap-1 overflow-x-auto" aria-label={`${sys.title} images`}>
+                    {sys.images.map((src, imageIndex) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => setSelectedAmcImage({
+                          images: sys.images.map((imageSrc) => `${import.meta.env.BASE_URL}${imageSrc}`),
+                          index: imageIndex,
+                          alt: sys.title,
+                        })}
+                        aria-label={`Open ${sys.title} image ${imageIndex + 1}`}
+                        className="h-7 w-7 shrink-0 overflow-hidden rounded-md border border-warm-neutral bg-white cursor-zoom-in"
+                      >
+                        <img
+                          src={`${import.meta.env.BASE_URL}${src}`}
+                          alt={`${sys.title} ${imageIndex + 1}`}
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -478,6 +561,54 @@ export const ServicesPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {selectedAmcImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedAmcImage.alt}
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-navy/85 p-4 backdrop-blur-sm"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSelectedAmcImage(null);
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Close image"
+            onClick={() => setSelectedAmcImage(null)}
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy shadow-lg hover:bg-warm-white"
+          >
+            <X size={20} />
+          </button>
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={() => setSelectedAmcImage((current) => current && ({
+              ...current,
+              index: (current.index - 1 + current.images.length) % current.images.length,
+            }))}
+            className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy shadow-lg hover:bg-white"
+          >
+            <ArrowLeft size={24} />
+          </button>
+          <img
+            src={selectedAmcImage.images[selectedAmcImage.index]}
+            alt={`${selectedAmcImage.alt} ${selectedAmcImage.index + 1}`}
+            className="max-h-[90vh] max-w-[94vw] rounded-xl object-contain shadow-2xl"
+          />
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={() => setSelectedAmcImage((current) => current && ({
+              ...current,
+              index: (current.index + 1) % current.images.length,
+            }))}
+            className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy shadow-lg hover:bg-white"
+          >
+            <ArrowRight size={24} />
+          </button>
+        </div>
+      )}
     </>
   );
 };

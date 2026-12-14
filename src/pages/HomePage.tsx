@@ -119,25 +119,28 @@ export const HomePage: React.FC = () => {
           className="relative z-10 border-t border-gray-light bg-white/85 backdrop-blur-sm animate-hero-stats"
         >
           <div className="container py-4 sm:py-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-0">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 md:gap-0">
               {[
                 { value: t('stats.personnelValue'), label: t('stats.personnel') },
                 { value: t('stats.cathLabInstallsValue'), label: t('stats.cathLabInstalls') },
                 { value: t('stats.xrayAmcsValue'), label: t('stats.xrayAmcs') },
                 { value: t('stats.partsFacilityValue'), label: t('stats.partsFacility') },
+                { value: '', label: t('stats.serviceCenter') },
               ].map((stat, i) => (
                 <div
                   key={stat.label}
                   className={`rounded-2xl bg-white/95 p-3.5 sm:p-4 border border-gray-light/90 shadow-[0_2px_10px_rgba(10,22,40,0.04)] flex flex-col justify-center transition-all md:rounded-none md:bg-transparent md:border-0 md:shadow-none md:py-3 md:px-6 ${
                     locale === "ar"
-                      ? i < 3 ? "md:border-l md:border-gray-light" : ""
-                      : i < 3 ? "md:border-r md:border-gray-light" : ""
+                      ? i < 4 ? "md:border-l md:border-gray-light" : ""
+                      : i < 4 ? "md:border-r md:border-gray-light" : ""
                   }`}
                 >
-                  <div className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-navy tracking-[-0.02em] leading-none mb-1.5 md:mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="font-mono text-xs sm:text-sm tracking-[0.04em] sm:tracking-[0.08em] uppercase text-navy font-semibold leading-snug">
+                  {stat.value && (
+                    <div className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-navy tracking-[-0.02em] leading-none mb-1.5 md:mb-2">
+                      {stat.value}
+                    </div>
+                  )}
+                  <div className={`${stat.value ? 'font-mono text-xs sm:text-sm tracking-[0.04em] sm:tracking-[0.08em] uppercase' : 'font-heading text-base sm:text-lg md:text-xl'} text-navy font-semibold leading-snug`}>
                     {stat.label}
                   </div>
                 </div>

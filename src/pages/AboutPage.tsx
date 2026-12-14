@@ -207,8 +207,12 @@ export const AboutPage: React.FC = () => {
               <div className="flex flex-col gap-4">
                 {/* Dr. Gehan Awad — Director of Fin. & Admin */}
                 <div className="flex gap-[18px] items-center p-5 sm:p-6 bg-white rounded-[14px] border border-gray-light border-l-4 border-l-orange-accent shadow-[0_4px_16px_rgba(10,22,40,0.04)] min-w-0">
-                  <div className="w-[48px] h-[48px] rounded-[10px] bg-orange-subtle flex items-center justify-center text-orange-accent shrink-0 font-heading font-bold text-base tracking-wider">
-                    GA
+                  <div className="w-[76px] h-[94px] sm:w-[88px] sm:h-[108px] rounded-[12px] overflow-hidden border-2 border-orange-accent/35 shadow-sm shrink-0 bg-navy-dark">
+                    <img
+                      src={COMPANY_INFO.financeDirectorImage}
+                      alt={t('about.directorName')}
+                      className="w-full h-full object-cover object-center"
+                    />
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-heading text-xl font-bold text-navy mb-1 break-words">

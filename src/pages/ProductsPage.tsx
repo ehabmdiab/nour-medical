@@ -104,7 +104,7 @@ export const ProductsPage: React.FC = () => {
       product.overviewAr.toLowerCase().includes(query);
 
     return matchesFilter && matchesSearch;
-  });
+  }).sort((a, b) => Number(b.modality === "cathlab") - Number(a.modality === "cathlab"));
 
   return (
     <>
@@ -228,19 +228,13 @@ export const ProductsPage: React.FC = () => {
                       }`}
                     />
                     <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
-                      <span className="py-1.5 px-3.5 rounded-full bg-navy/90 backdrop-blur-md text-white font-mono text-xs font-semibold uppercase tracking-wider border border-white/15 max-w-full">
+                      <span
+                        className="py-1.5 px-3.5 rounded-full backdrop-blur-md text-white font-mono text-xs font-semibold uppercase tracking-wider border border-white/15 max-w-full"
+                        style={{ backgroundColor: "#FF6900" }}
+                      >
                         {categoryName}
                       </span>
 
-                      {activeGalleryItem?.agency && (
-                        <span className="py-1.5 px-3 rounded-full bg-orange-accent text-white font-body text-xs font-bold shadow-sm flex items-center gap-1.5 max-w-full">
-                          <span>
-                            {isAr
-                              ? activeGalleryItem.agencyAr
-                              : activeGalleryItem.agency}
-                          </span>
-                        </span>
-                      )}
                     </div>
                   </div>
 

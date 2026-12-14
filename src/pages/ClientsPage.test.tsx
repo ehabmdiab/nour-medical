@@ -43,14 +43,13 @@ describe('ClientsPage Component', () => {
       'el-assema',
       'thuraya-hospital',
       'jana-hospital',
-      'police-hospital',
       'al-delta-hospital',
       'al-fouad-center',
     ];
 
-    expect(DETAILED_CLIENTS).toHaveLength(20);
+    expect(DETAILED_CLIENTS).toHaveLength(19);
     expect(DETAILED_CLIENTS.map((c) => c.id)).toEqual(expectedIds);
-    expect(diskClientImages).toHaveLength(95);
+    expect(diskClientImages).toHaveLength(92);
 
     let totalImages = 0;
 

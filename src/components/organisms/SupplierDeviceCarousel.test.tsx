@@ -59,7 +59,7 @@ describe('SupplierDeviceCarousel Component', () => {
     const html = renderToString(
       <LanguageProvider defaultLocale="en">
         <SupplierDeviceCarousel
-          supplierName="Sino Vision (SinoVision Medical Technology)"
+          supplierName="SinoVision"
           devices={sinoVisionDevices}
           isAr={false}
           onSelectDevice={() => {}}
@@ -86,7 +86,7 @@ describe('SupplierDeviceCarousel Component', () => {
       <LanguageProvider defaultLocale="en">
         <SupplierDeviceCard
           device={firstDevice}
-          supplierName="Sino Vision (SinoVision Medical Technology)"
+          supplierName="SinoVision"
           isAr={false}
           variant="carousel"
           onSelect={() => {}}
@@ -98,7 +98,7 @@ describe('SupplierDeviceCarousel Component', () => {
       <LanguageProvider defaultLocale="en">
         <SupplierDeviceCard
           device={firstDevice}
-          supplierName="Sino Vision (SinoVision Medical Technology)"
+          supplierName="SinoVision"
           isAr={false}
           variant="grid"
           onSelect={() => {}}
