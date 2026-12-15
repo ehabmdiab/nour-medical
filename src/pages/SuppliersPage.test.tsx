@@ -20,7 +20,12 @@ describe('SuppliersPage Component', () => {
     expect(html).toContain('Technology Suppliers');
     expect(html).toContain('leading provider of innovative products and reliable solutions in flat panel DR');
     expect(html).toContain('design and development of X-ray flat panel sensors');
-    expect(html).toContain('manufacturer and service provider of integrated imaging products for medical diagnosis and treatment');
+    expect(html).toContain('Located in China, Suzhou Lonwin Medical Systems Co., Ltd. (Lonwin Medical), with its core business in magnetic resonance imaging (MRI)');
+    expect(html).toContain('A medical systems manufacturer specializing in CT');
+    expect(html).toContain('CT Systems');
+    expect(html).not.toContain('Radiography Systems (CT &amp; DR)');
+    expect(html).not.toContain('Interventional Therapy-Related Products');
+    expect(html).not.toContain('Intraoperative Medical Vision');
 
     // Verify country order MUST stay USA (01) -> China (02) -> Taiwan (03)
     const usaIndex = html.indexOf('Radmedix');

@@ -439,7 +439,7 @@ export const FloatingUniverseGallery: React.FC = () => {
             <div className="p-6 sm:p-9 flex flex-col justify-center overflow-y-auto">
               <div className="floating-universe-label mb-3">
                 <span className="floating-universe-label-dot" />
-                {getCategoryLabel(selectedItem.category)}
+                {isAr ? selectedItem.categoryLabelAr || getCategoryLabel(selectedItem.category) : selectedItem.categoryLabel}
               </div>
 
               <h3 className="font-heading text-xl md:text-2xl font-bold text-navy leading-tight mb-4">
@@ -455,7 +455,7 @@ export const FloatingUniverseGallery: React.FC = () => {
                   <Calendar size={18} className="text-orange-accent" />
                   <span><strong>{t('home.archiveModalYear')}</strong> {selectedItem.year}</span>
                 </div>
-                {['sem-symposium-delegates', 'sem-exhibition-show'].includes(selectedItem.id) && selectedItem.supplier && (
+                {['sem-symposium-delegates', 'sem-polaris-presentation', 'sem-exhibition-show'].includes(selectedItem.id) && selectedItem.supplier && (
                   <div className="flex items-center gap-2.5 text-navy text-base">
                     <Building2 size={18} className="text-orange-accent" />
                     <span><strong>{t('home.archiveModalSupplierCompany')}</strong> {selectedItem.supplier}</span>

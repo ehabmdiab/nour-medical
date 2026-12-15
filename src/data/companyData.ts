@@ -302,20 +302,16 @@ export const SUPPLIER_PARTNERS: SupplierPartner[] = [
     tagline: 'Integrated Medical Imaging Products for Diagnosis & Treatment',
     taglineAr: 'أنظمة التصوير الطبي المتكاملة للتشخيص والعلاج',
     description:
-      'Located in China, Suzhou Lonwin Medical Systems Co., Ltd. (Lonwin Medical), with its core business in magnetic resonance imaging (MRI) and CT, is a manufacturer and service provider of integrated imaging products for medical diagnosis and treatment. Its product line covers four fields: magnetic resonance imaging (MRI), radiography (CT & DR), imaging-related products, and interventional therapy-related products.',
+      'Located in China, Suzhou Lonwin Medical Systems Co., Ltd. (Lonwin Medical), with its core business in magnetic resonance imaging (MRI)',
     descriptionAr:
-      'تقع شركة سوتشو لون وين للأنظمة الطبية (Lonwin Medical) في الصين، ويرتكز نشاطها الأساسي على أنظمة الرنين المغناطيسي (MRI) والأشعة المقطعية (CT)، وهي شركة مصنعة ومزودة لمنتجات وحلول التصوير المتكاملة للتشخيص والعلاج الطبي. يغطي خط إنتاجها أربعة مجالات رئيسية تشمل: الرنين المغناطيسي (MRI)، التصوير الإشعاعي (CT & DR)، المنتجات المرتبطة بالتصوير الطبي، ومنتجات العلاج التداخلي.',
+      'تقع شركة سوتشو لون وين للأنظمة الطبية (Lonwin Medical) في الصين، ويرتكز نشاطها الأساسي على التصوير بالرنين المغناطيسي (MRI).',
     specialties: [
       'Magnetic Resonance Imaging (MRI)',
-      'Radiography Systems (CT & DR)',
       'Imaging-Related Medical Products',
-      'Interventional Therapy-Related Products',
     ],
     specialtiesAr: [
       'أنظمة التصوير بالرنين المغناطيسي (MRI)',
-      'أنظمة التصوير الإشعاعي والأشعة المقطعية والرقمية (CT & DR)',
       'المنتجات والتجهيزات المرتبطة بالتصوير الطبي',
-      'منتجات وحلول العلاج التداخلي',
     ],
     devices: [
       {
@@ -466,23 +462,17 @@ export const SUPPLIER_PARTNERS: SupplierPartner[] = [
     country: 'China',
     countryAr: 'الصين',
     countryFlag: '🇨🇳',
-    tagline: 'Advanced Medical Imaging & Vision Systems',
-    taglineAr: 'أنظمة التصوير الطبي المتقدمة والرؤية الجراحية',
+    tagline: 'CT Systems',
+    taglineAr: 'أنظمة الأشعة المقطعية (CT)',
     description:
-      'A medical systems manufacturer specializing in surgical C-arms, digital radiography (DR) solutions, medical vision systems, and specialized diagnostic imaging technology.',
+      'A medical systems manufacturer specializing in CT',
     descriptionAr:
-      'شركة تصنيع أنظمة طبية متخصصة في أجهزة C-arm الجراحية، وحلول الأشعة الرقمية (DR)، وأنظمة الرؤية الطبية أثناء العمليات، وتقنيات التصوير التشخيصي المتخصصة.',
+      'شركة تصنيع أنظمة طبية متخصصة في الأشعة المقطعية (CT).',
     specialties: [
-      'Surgical C-Arm Systems',
-      'Digital Radiography (DR)',
-      'Intraoperative Medical Vision',
-      'Specialized Diagnostic Systems',
+      'CT Systems',
     ],
     specialtiesAr: [
-      'أجهزة C-Arm الجراحية المتطورة',
-      'حلول وتطبيقات الأشعة الرقمية (DR)',
-      'أنظمة الرؤية الطبية أثناء العمليات الجراحية',
-      'أنظمة التصوير التشخيصي التخصصية',
+      'أنظمة الأشعة المقطعية (CT)',
     ],
     deviceLayout: 'carousel',
     devices: [
