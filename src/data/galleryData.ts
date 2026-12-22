@@ -22,6 +22,7 @@ export interface GalleryItem {
   images: string[];
   imageDetails?: GalleryImageDetail[];
   videoUrl?: string;
+  duration?: string;
   date: string;
   dateAr?: string;
   specs: string;
@@ -31,23 +32,44 @@ export interface GalleryItem {
 const BASE = import.meta.env.BASE_URL || '/';
 
 export const GALLERY_CATEGORIES: { id: GalleryCategoryType; label: string; labelAr: string }[] = [
-  { id: 'all', label: 'All Media', labelAr: 'كافة الصور' },
+  { id: 'all', label: 'All Media', labelAr: 'كافة الوسائط' },
   { id: 'team', label: 'Team & Staff', labelAr: 'فريق العمل والمهندسون' },
   { id: 'exhibitions', label: 'Exhibitions & Conferences', labelAr: 'المعارض والمؤتمرات' },
 ];
 
 export const GALLERY_DATA: GalleryItem[] = [
   {
+    id: "gal-video-eftar-ramadan-2026",
+    title: "Nour Medical Ramadan Iftar Gathering 2026",
+    titleAr: "حفل إفطار شركة نور للهندسة الطبية — رمضان ٢٠٢٦",
+    locationAr: "فندق موفنبيك",
+    descriptionAr: "لقطات مصورة من حفل إفطار شركة نور للهندسة الطبية في رمضان ٢٠٢٦ بفندق موفنبيك، تجمع فريق الهندسة والإدارة وكافة العاملين احتفاءً بمسيرة العمل والتميز.",
+    specsAr: "فيديو بجودة عالية • 1:04",
+    category: "team",
+    categoryLabel: "Team & Staff",
+    location: "Movenpick Hotel",
+    description: "Video highlights capturing the warmth and unity of Nour Medical's Ramadan 2026 Iftar gathering at Movenpick Hotel, bringing together our engineering teams, leadership, and staff to celebrate another year of excellence.",
+    image: `${BASE}images/team/eftar-ramadan-2026-poster.jpg`,
+    images: [
+      `${BASE}images/team/eftar-ramadan-2026-poster.jpg`,
+    ],
+    videoUrl: `${BASE}videos/eftar-ramadan-2026.mp4`,
+    duration: "1:04",
+    date: "March 2026",
+    dateAr: "مارس ٢٠٢٦",
+    specs: "Full HD Video Highlight • 1:04",
+  },
+  {
     id: "gal-team-31",
-    title: "Prof. Eng. El Sayed Awad — Chairman & CEO",
-    titleAr: "م. السيد عوض — رئيس مجلس الإدارة والرئيس التنفيذي",
+    title: "Eng. Sayed Awad — Nour Medical Chairman",
+    titleAr: "م. سيد عوض — رئيس مجلس إدارة شركة نور للهندسة الطبية",
     locationAr: "المقر الرئيسي لنور للهندسة الطبية، المعادي، القاهرة",
     descriptionAr: "قيادة استراتيجية تشرف على توريد المعدات، وتوسيع شبكة الصيانة الميدانية في مصر، وشراكات كبرى المصنعين الدوليين.",
     specsAr: "القيادة التنفيذية ورؤية التوسع",
     category: "team",
     categoryLabel: "Team & Staff",
     location: "Cairo, Egypt",
-    description: "Prof. Eng. El Sayed Awad — Chairman & CEO — Professional biomedical service engineers, technicians, and executive leadership driving operational excellence across Egypt.",
+    description: "Eng. Sayed Awad — Nour Medical Chairman — Professional biomedical service engineers, technicians, and executive leadership driving operational excellence across Egypt.",
     image: `${BASE}images/team/eng-sayed-awad.jpg`,
     images: [
       `${BASE}images/team/eng-sayed-awad.jpg`,
@@ -55,7 +77,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     imageDetails: [
       {
         src: `${BASE}images/team/eng-sayed-awad.jpg`,
-        caption: "Prof. Eng. El Sayed Awad — Chairman & CEO",
+        caption: "Eng. Sayed Awad — Nour Medical Chairman",
       },
     ],
     date: "July 2025",
@@ -63,15 +85,15 @@ export const GALLERY_DATA: GalleryItem[] = [
   },
   {
     id: "gal-team-32",
-    title: "Eng. Ahmed Hafez — General Manager",
-    titleAr: "م. أحمد حافظ — المدير العام",
+    title: "Eng. Ahmed Hafez — Nour Medical General Manager",
+    titleAr: "م. أحمد حافظ — المدير العام لشركة نور للهندسة الطبية",
     locationAr: "المقر الرئيسي لنور للهندسة الطبية، المعادي، القاهرة",
     descriptionAr: "إدارة العمليات التشغيلية للتكنولوجيا الطبية، والتنفيذ الهندسي الميداني، والشراكات الاستراتيجية عبر المستشفيات المصرية.",
     specsAr: "الإدارة التنفيذية والعمليات الهندسية",
     category: "team",
     categoryLabel: "Team & Staff",
     location: "Cairo, Egypt",
-    description: "Eng. Ahmed Hafez — General Manager — Overseeing nationwide technical operations, biomedical engineering execution, and strategic partnerships across Egypt.",
+    description: "Eng. Ahmed Hafez — Nour Medical General Manager — Overseeing nationwide technical operations, biomedical engineering execution, and strategic partnerships across Egypt.",
     image: `${BASE}images/team/eng-ahmed-hafez.jpg`,
     images: [
       `${BASE}images/team/eng-ahmed-hafez.jpg`,
@@ -79,7 +101,7 @@ export const GALLERY_DATA: GalleryItem[] = [
     imageDetails: [
       {
         src: `${BASE}images/team/eng-ahmed-hafez.jpg`,
-        caption: "Eng. Ahmed Hafez — General Manager",
+        caption: "Eng. Ahmed Hafez — Nour Medical General Manager",
       },
     ],
     date: "July 2025",
@@ -136,14 +158,14 @@ export const GALLERY_DATA: GalleryItem[] = [
   },
   {
     id: "gal-team-45",
-    title: "Nour Medical Team Gathering & Field Assembly — Ramadan 2025",
-    titleAr: "ملتقى فريق عمل نور للهندسة الطبية والاجتماع الميداني — رمضان ٢٠٢٥",
-    locationAr: "القاهرة، مصر",
+    title: "Nour Medical Team Gathering & Field Assembly — Ramadan 2026",
+    titleAr: "ملتقى فريق عمل نور للهندسة الطبية والاجتماع الميداني — رمضان ٢٠٢٦",
+    locationAr: "فندق موفنبيك",
     descriptionAr: "لقاء دوري يجمع الطواقم الهندسية والميدانية والإدارية لمراجعة الجودة ومؤشرات سرعة الاستجابة الميدانية.",
     specsAr: "التنسيق الميداني ومعايير الجودة",
     category: "team",
     categoryLabel: "Team & Staff",
-    location: "Cairo, Egypt",
+    location: "Movenpick Hotel",
     description: "Nour Medical Team Gathering & Field Assembly #1 — Professional biomedical service engineers, technicians, and executive leadership driving operational excellence across Egypt.",
     image: `${BASE}images/team/team-gathering-1.jpeg`,
     images: [
@@ -152,6 +174,10 @@ export const GALLERY_DATA: GalleryItem[] = [
       `${BASE}images/team/team-gathering-3.jpeg`,
       `${BASE}images/team/team-gathering-4.jpeg`,
       `${BASE}images/team/team-gathering-5.jpeg`,
+      `${BASE}images/team/team-gathering-6.jpg`,
+      `${BASE}images/team/team-gathering-7.jpg`,
+      `${BASE}images/team/team-gathering-8.jpg`,
+      `${BASE}images/team/team-gathering-9.jpg`,
     ],
     imageDetails: [
       {
@@ -174,45 +200,66 @@ export const GALLERY_DATA: GalleryItem[] = [
         src: `${BASE}images/team/team-gathering-5.jpeg`,
         caption: "Nour Medical Team Gathering & Field Assembly #5",
       },
+      {
+        src: `${BASE}images/team/team-gathering-6.jpg`,
+        caption: "Nour Medical Team Gathering — Ramadan 2026, Movenpick Hotel #6",
+      },
+      {
+        src: `${BASE}images/team/team-gathering-7.jpg`,
+        caption: "Nour Medical Team Gathering — Certificate Recognition, Movenpick Hotel #7",
+      },
+      {
+        src: `${BASE}images/team/team-gathering-8.jpg`,
+        caption: "Nour Medical Team Gathering — Certificate Recognition, Movenpick Hotel #8",
+      },
+      {
+        src: `${BASE}images/team/team-gathering-9.jpg`,
+        caption: "Nour Medical Team Gathering — Certificate Recognition, Movenpick Hotel #9",
+      },
     ],
-    date: "July 2025",
+    date: "March 2026",
     specs: "Biomedical Engineering & Field Response Service",
   },
   {
     id: "gal-doctors-50",
-    title: "Professor of Orthopedic and Spine Surgery",
-    titleAr: "أستاذ جراحة العظام والعمود الفقري",
+    title: "Prof. Dr. Mohamed Khattab",
+    titleAr: "أ.د. محمد خطاب",
     locationAr: "فندق الماسة، القاهرة",
-    descriptionAr: "أستاذ جراحة العظام والعمود الفقري",
-    specsAr: "أستاذ جراحة العظام والعمود الفقري",
+    descriptionAr: "أستاذ جراحة العظام والعمود الفقري بجامعة عين شمس، رئيس الجمعية المصرية للعمود الفقري، رئيس لجنة تنمية المجتمع — AOSpine منطقة الشرق الأوسط وشمال أفريقيا.",
+    specsAr: "أستاذ جراحة العظام والعمود الفقري بجامعة عين شمس — رئيس الجمعية المصرية للعمود الفقري — AOSpine MENA Region",
     category: "exhibitions",
     categoryLabel: "Exhibitions & Conferences",
     location: "Al Masa Hotel, Cairo",
-    description: "Professor of Orthopedic and Spine Surgery",
-    image: `${BASE}images/doctors/dr-mohamed-fawzy.jpg`,
+    description: "Prof. Dr. Mohamed Khattab — Professor of Orthopedic and Spine Surgery Ain Shams University, Egyptian Spine Association Chairman, Community Development Chair, AOSpine MENA Region.",
+    image: `${BASE}images/doctors/dr-mohamed-khattab.jpg`,
     images: [
-      `${BASE}images/doctors/dr-mohamed-fawzy.jpg`,
+      `${BASE}images/doctors/dr-mohamed-khattab.jpg`,
+      `${BASE}images/doctors/dr-mohamed-khattab-2.jpg`,
     ],
     imageDetails: [
       {
-        src: `${BASE}images/doctors/dr-mohamed-fawzy.jpg`,
-        caption: "Professor of Orthopedic and Spine Surgery",
+        src: `${BASE}images/doctors/dr-mohamed-khattab.jpg`,
+        caption: "Prof. Dr. Mohamed Khattab — Professor of Orthopedic and Spine Surgery, Ain Shams University",
+      },
+      {
+        src: `${BASE}images/doctors/dr-mohamed-khattab-2.jpg`,
+        caption: "Prof. Dr. Mohamed Khattab — Egyptian Spine Association Chairman • Community Development Chair, AOSpine MENA Region",
       },
     ],
     date: "July 2025",
-    specs: "Professor of Orthopedic and Spine Surgery",
+    specs: "Professor of Orthopedic and Spine Surgery Ain Shams University • Egyptian Spine Association Chairman • Community Development Chair, AOSpine MENA Region",
   },
   {
     id: "gal-doctors-51",
-    title: "Prof. Dr. Ashraf Zaytoun",
+    title: "Prof. Dr. Ashraf Zayton",
     titleAr: "أ.د. أشرف زيتون",
     locationAr: "فندق الماسة، القاهرة",
-    descriptionAr: "أستاذ واستشاري الأشعة التداخلية والتشخيصية يلقي محاضرة حول أحدث تقنيات التصوير بالرنين المغناطيسي والمقطعية.",
-    specsAr: "محاضرة علمية حول أحدث تقنيات التصوير الطبي",
+    descriptionAr: "عميد كلية العلوم الصحية بجامعة المنصورة الجديدة ورئيس قسم الأشعة السابق بكلية طب المنوفية.",
+    specsAr: "عميد كلية العلوم الصحية بجامعة المنصورة الجديدة ورئيس قسم الأشعة السابق بكلية طب المنوفية",
     category: "exhibitions",
     categoryLabel: "Exhibitions & Conferences",
     location: "Al Masa Hotel, Cairo",
-    description: "Prof. Dr. Ashraf Zaytoun — Senior Clinical Radiology Consultant and Interventional Radiology Specialist. Clinical consultations, scientific symposia, and diagnostic case discussions with top radiologists across Egypt.",
+    description: "Prof. Dr. Ashraf Zayton — Dean of the Faculty of Health Sciences at New Mansoura University and former Head of the Radiology Department at Menoufia Faculty of Medicine.",
     image: `${BASE}images/doctors/dr-ashraf-zaytoun.jpg`,
     images: [
       `${BASE}images/doctors/dr-ashraf-zaytoun.jpg`,
@@ -222,31 +269,31 @@ export const GALLERY_DATA: GalleryItem[] = [
     imageDetails: [
       {
         src: `${BASE}images/doctors/dr-ashraf-zaytoun.jpg`,
-        caption: "Prof. Dr. Ashraf Zaytoun",
+        caption: "Prof. Dr. Ashraf Zayton",
       },
       {
         src: `${BASE}images/doctors/dr-clinical-consultant-2.jpg`,
-        caption: "Prof. Dr. Ashraf Zaytoun — Senior Clinical Radiology Consultant",
+        caption: "Prof. Dr. Ashraf Zayton — Dean of the Faculty of Health Sciences, New Mansoura University",
       },
       {
         src: `${BASE}images/doctors/dr-clinical-consultant-3.jpg`,
-        caption: "Prof. Dr. Ashraf Zaytoun — Interventional Radiology Specialist",
+        caption: "Prof. Dr. Ashraf Zayton — Former Head of the Radiology Department, Menoufia Faculty of Medicine",
       },
     ],
     date: "July 2025",
-    specs: "Academic Medical Consultation & Clinical Governance",
+    specs: "Dean of the Faculty of Health Sciences at New Mansoura University and former Head of the Radiology Department at Menoufia Faculty of Medicine",
   },
   {
     id: "gal-doctors-52",
     title: "Prof. Dr. Ghaliah Almohani",
     titleAr: "أ.د. غالية المحاني",
     locationAr: "فندق الماسة، القاهرة",
-    descriptionAr: "أستاذة الفسيولوجيا الكهربائية للقلب",
-    specsAr: "أستاذة الفسيولوجيا الكهربائية للقلب",
+    descriptionAr: "استشاري أول أمراض القلب والفيسيولوجيا الكهربائية التداخلية للقلب (MBBS, MD, EP Msc, PHD, CEPS, FHRS, FESC).",
+    specsAr: "استشاري أول أمراض القلب والفيسيولوجيا الكهربائية التداخلية للقلب",
     category: "exhibitions",
     categoryLabel: "Exhibitions & Conferences",
     location: "Al Masa Hotel, Cairo",
-    description: "Prof. Dr. Ghaliah Almohani — Professor of Cardiac Electrophysiology.",
+    description: "Prof. Dr. Ghaliah Almohani — Interventional Electrophysiology (MBBS, MD, EP Msc, PHD, CEPS, FHRS, FESC), Senior Consultant Cardiology / Interventional Electrophysiology.",
     image: `${BASE}images/doctors/dr-ghalia-elmohani.jpg`,
     images: [
       `${BASE}images/doctors/dr-ghalia-elmohani.jpg`,
@@ -254,11 +301,11 @@ export const GALLERY_DATA: GalleryItem[] = [
     imageDetails: [
       {
         src: `${BASE}images/doctors/dr-ghalia-elmohani.jpg`,
-        caption: "Prof. Dr. Ghaliah Almohani",
+        caption: "Prof. Dr. Ghaliah Almohani — Senior Consultant Cardiology / Interventional Electrophysiology",
       },
     ],
     date: "July 2025",
-    specs: "Professor of Cardiac Electrophysiology",
+    specs: "Senior Consultant Cardiology / Interventional Electrophysiology (MBBS, MD, EP Msc, PHD, CEPS, FHRS, FESC)",
   },
   {
     id: "gal-doctors-55",
@@ -403,23 +450,23 @@ export const GALLERY_DATA: GalleryItem[] = [
       },
       {
         src: `${BASE}images/gallery/lonwin/lonwin-dsc00736.jpg`,
-        caption: "Nour Medical Company Scientific Seminar — 10 July 2025 — Lonwin Medical Vision & Mission",
+        caption: "Ms. Joan Tia — Lonwin International Sales and Marketing Director",
       },
       {
         src: `${BASE}images/gallery/lonwin/lonwin-dsc00739.jpg`,
-        caption: "Nour Medical Company Scientific Seminar — 10 July 2025 — Integrated Science Research Collaboration",
+        caption: "Ms. Joan Tia — Lonwin International Sales and Marketing Director",
       },
       {
         src: `${BASE}images/gallery/angel/polaris-seminar-profile.jpg`,
-        caption: "Mr. Polaris — Supplier of Angell Company",
+        caption: "Mr. Polaris — Angell Regional Sales Director",
       },
       {
         src: `${BASE}images/gallery/angel/angel-dsc00766.jpg`,
-        caption: "Mr. Polaris — Supplier of Angell Company",
+        caption: "Mr. Polaris — Angell Regional Sales Director",
       },
       {
         src: `${BASE}images/gallery/angel/polaris-seminar-presentation.jpg`,
-        caption: "Mr. Polaris — Supplier of Angell Company",
+        caption: "Mr. Polaris — Angell Regional Sales Director",
       },
       {
         src: `${BASE}images/seminar/seminar-dsc00786.jpg`,

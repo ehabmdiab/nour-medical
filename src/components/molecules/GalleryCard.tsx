@@ -9,6 +9,7 @@ import {
   MapPin,
   Calendar,
   Play,
+  Film,
 } from 'lucide-react';
 
 interface GalleryCardProps {
@@ -17,7 +18,7 @@ interface GalleryCardProps {
 }
 
 export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onSelect }) => {
-  const { locale } = useLanguage();
+  const { locale, t } = useLanguage();
   const isAr = locale === 'ar';
   const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
   const catObj = GALLERY_CATEGORIES.find((c) => c.id === item.category);
@@ -25,6 +26,8 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onSelect }) => {
   const displayTitle = isAr && item.titleAr ? item.titleAr : item.title;
   const displayDesc = isAr && item.descriptionAr ? item.descriptionAr : item.description;
   const displayLocation = isAr && item.locationAr ? item.locationAr : item.location;
+  const displayDate = isAr && item.dateAr ? item.dateAr : item.date;
+  const isVideo = Boolean(item.videoUrl);
 
   const images = item.images && item.images.length > 0 ? item.images : [item.image];
   const hasMultipleImages = images.length > 1;
@@ -52,36 +55,62 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onSelect }) => {
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={() => onSelect(item, currentImageIndex)}
-      className="group w-full min-w-0 bg-white border border-warm-neutral rounded-[20px] overflow-hidden cursor-pointer transition-all duration-300 relative flex flex-col shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(10,22,40,0.12)] hover:border-orange-accent"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(item, currentImageIndex);
+        }
+      }}
+      className="group w-full min-w-0 bg-white border border-warm-neutral rounded-[20px] overflow-hidden cursor-pointer transition-all duration-300 relative flex flex-col shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(10,22,40,0.12)] hover:border-orange-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-accent focus-visible:ring-offset-2"
     >
-      {/* Media Image Container with Carousel Controls */}
-      <div className="relative w-full h-[250px] overflow-hidden bg-warm-white">
+      {/* Media Container with Carousel Controls */}
+      <div className={`relative w-full overflow-hidden ${isVideo ? 'h-[280px] bg-navy-dark' : 'h-[250px] bg-warm-white'}`}>
         <img
           key={currentImage}
           src={currentImage}
           alt={currentDetail?.caption || item.title}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
+          className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+            isVideo ? 'object-cover object-center opacity-90 group-hover:opacity-100' : 'object-cover object-[center_20%]'
+          }`}
         />
 
         {/* Subtle Dark Vignette / Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent to-navy/50 pointer-events-none" />
+        <div
+          className={`absolute inset-0 pointer-events-none ${
+            isVideo
+              ? 'bg-gradient-to-b from-navy/50 via-navy/20 to-navy/70'
+              : 'bg-gradient-to-b from-navy/40 via-transparent to-navy/50'
+          }`}
+        />
 
-        {/* Category & Photo Count Badges */}
+        {/* Category & Media Count / Duration Badges */}
         <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2 pointer-events-none z-[2]">
           <span className="px-3.5 py-1 rounded-xl bg-navy/90 backdrop-blur-sm border border-white/15 text-orange-accent font-mono text-xs font-bold tracking-wider uppercase shadow-md max-w-full break-words">
             {displayCategoryLabel}
           </span>
 
-          {hasMultipleImages && (
-            <div className="px-3 py-1 rounded-xl bg-navy/85 backdrop-blur-sm border border-white/15 text-white font-mono text-xs font-semibold flex items-center gap-1.5 shadow-md shrink-0">
-              <ImageIcon size={13} className="text-orange-accent shrink-0" />
+          {isVideo ? (
+            <div className="px-3 py-1 rounded-xl bg-orange-accent text-white font-mono text-xs font-bold flex items-center gap-1.5 shadow-md shrink-0">
+              <Film size={13} className="shrink-0" />
               <span>
-                {currentImageIndex + 1} / {images.length}
+                {t('gallery.videoBadge')}
+                {item.duration ? ` • ${item.duration}` : ''}
               </span>
             </div>
+          ) : (
+            hasMultipleImages && (
+              <div className="px-3 py-1 rounded-xl bg-navy/85 backdrop-blur-sm border border-white/15 text-white font-mono text-xs font-semibold flex items-center gap-1.5 shadow-md shrink-0">
+                <ImageIcon size={13} className="text-orange-accent shrink-0" />
+                <span>
+                  {currentImageIndex + 1} / {images.length}
+                </span>
+              </div>
+            )
           )}
         </div>
 
@@ -110,9 +139,17 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onSelect }) => {
         )}
 
         {/* Video Play Badge if videoUrl */}
-        {item.videoUrl && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-navy border-2 border-orange-accent flex items-center justify-center shadow-xl z-[2]">
-            <Play size={24} className="text-orange-accent ml-0.5" />
+        {isVideo && (
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-orange-accent text-white ring-4 ring-white/30 flex items-center justify-center shadow-[0_12px_30px_rgba(249,115,22,0.45)] transition-transform duration-300 group-hover:scale-110 z-[2]">
+            <Play size={26} className="fill-white ml-0.5 rtl:ml-0 rtl:mr-0.5" />
+          </div>
+        )}
+
+        {/* Watch Video Pill Hint */}
+        {isVideo && (
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-navy/85 backdrop-blur-md border border-white/20 text-white font-body text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-lg z-[2] whitespace-nowrap">
+            <Play size={12} className="text-orange-accent fill-orange-accent" />
+            <span>{t('gallery.watchVideo')}</span>
           </div>
         )}
 
@@ -168,7 +205,7 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({ item, onSelect }) => {
           </span>
           <span className="flex items-center gap-1.5 shrink-0">
             <Calendar size={15} className="text-orange-accent" />
-            {item.date}
+            {displayDate}
           </span>
         </div>
       </div>

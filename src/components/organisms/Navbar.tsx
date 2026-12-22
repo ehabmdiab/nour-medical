@@ -95,14 +95,25 @@ export const Navbar: React.FC = () => {
           {/* Logo - Nour Medical stays always in English per branding guidelines */}
           <Link
             to="/"
-            className="flex flex-col gap-[2px] no-underline min-w-0 shrink"
+            dir="ltr"
+            className="flex items-center gap-2.5 sm:gap-3 no-underline min-w-0 shrink group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-accent focus-visible:rounded-lg"
             aria-label="Nour Medical — Home"
           >
-            <span className="font-heading text-[clamp(1.2rem,4vw,1.6rem)] sm:text-[clamp(1.45rem,2.2vw,2rem)] font-extrabold tracking-[-0.03em] text-navy leading-[1.1] whitespace-nowrap">
-              Nour Medical
-            </span>
-            <span className="hidden sm:block font-mono text-[0.8125rem] sm:text-[0.9375rem] tracking-[0.04em] sm:tracking-[0.12em] uppercase text-navy/80 font-semibold whitespace-nowrap">
-              {t('nav.tagline')}
+            <img
+              src={`${import.meta.env.BASE_URL}nour-medical-mark.png`}
+              alt=""
+              aria-hidden="true"
+              width={54}
+              height={39}
+              className="h-[32px] sm:h-[40px] w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            />
+            <span className="flex flex-col gap-[2px] min-w-0">
+              <span className="font-heading text-[clamp(1.15rem,3.6vw,1.55rem)] sm:text-[clamp(1.4rem,2.1vw,1.9rem)] font-extrabold tracking-[-0.03em] text-[#1F3868] leading-[1.08] whitespace-nowrap">
+                Nour Medical
+              </span>
+              <span className="hidden sm:block font-mono text-[0.75rem] sm:text-[0.875rem] tracking-[0.04em] sm:tracking-[0.12em] uppercase text-[#1F3868]/80 font-semibold whitespace-nowrap">
+                {t('nav.tagline')}
+              </span>
             </span>
           </Link>
 

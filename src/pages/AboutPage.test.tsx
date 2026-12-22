@@ -32,9 +32,9 @@ describe('AboutPage Component', () => {
     expect(html).toContain('USA, China, Taiwan among others.');
     expect(html).toContain('Est. 2015 · Maadi, Cairo, Egypt');
 
-    // Verify Eng. El Sayed Awad portrait and title are present
-    expect(html).toContain('Eng. El Sayed Awad');
-    expect(html).toContain('Chairman &amp; CEO');
+    // Verify Eng. Sayed Awad portrait and title are present
+    expect(html).toContain('Eng. Sayed Awad');
+    expect(html).toContain('Nour Medical Chairman');
     expect(html).toContain('eng-sayed-awad.jpg');
     expect(html).toContain('text-sm sm:text-base');
 
@@ -46,7 +46,7 @@ describe('AboutPage Component', () => {
 
     // Verify Eng. Ahmed Hafez is present with General Manager title and portrait
     expect(html).toContain('Eng. Ahmed Hafez');
-    expect(html).toContain('General Manager');
+    expect(html).toContain('Nour Medical General Manager');
     expect(html).toContain('eng-ahmed-hafez.jpg');
 
     // Verify team strip excludes mixed clients/friends photo (team-dsc00636.jpg) and keeps compact h-[180px] strip height with top-adjusted object-position
@@ -67,12 +67,12 @@ describe('AboutPage Component', () => {
       </LanguageProvider>
     );
 
-    expect(html).toContain('م. السيد عوض');
-    expect(html).toContain('رئيس مجلس الإدارة والرئيس التنفيذي');
+    expect(html).toContain('م. سيد عوض');
+    expect(html).toContain('رئيس مجلس إدارة شركة نور للهندسة الطبية');
     expect(html).toContain('د. جيهان عوض');
     expect(html).toContain('مدير الشؤون المالية والإدارية');
     expect(html).toContain('م. أحمد حافظ');
-    expect(html).toContain('المدير العام');
+    expect(html).toContain('المدير العام لشركة نور للهندسة الطبية');
     expect(html).toContain('تأسست ٢٠١٥ · المعادي، القاهرة، مصر');
   });
 });

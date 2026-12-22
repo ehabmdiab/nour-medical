@@ -1,4 +1,4 @@
-export type ProductModality = 'mri' | 'ct' | 'dr' | 'xray' | 'cathlab' | 'carm';
+export type ProductModality = 'mri' | 'ct' | 'dr' | 'xray' | 'cathlab' | 'carm' | 'ultrasound' | 'eco';
 
 export interface ProductSpec {
   label: string;
@@ -55,6 +55,8 @@ export const PRODUCT_CATEGORIES = [
   { id: 'dr', label: 'Digital Radiography (DR)', labelAr: 'الأشعة الرقمية (DR)' },
   { id: 'xray', label: 'X-Ray Systems', labelAr: 'أنظمة الأشعة السينية' },
   { id: 'carm', label: 'C-Arm', labelAr: 'أجهزة السي آرم والعمليات' },
+  { id: 'ultrasound', label: 'Ultrasound', labelAr: 'الموجات فوق الصوتية (السونار)' },
+  { id: 'eco', label: 'ECO', labelAr: 'رسم القلب (ECO)' },
 ] as const;
 
 export const PRODUCTS_DATA: ProductItem[] = [
@@ -549,6 +551,222 @@ export const PRODUCTS_DATA: ProductItem[] = [
         src: `${BASE}images/products/surgical-c-arm.jpeg`,
         alt: "Mobile Surgical C-Arm Fluoroscopy System",
         altAr: "جهاز الأشعة الجراحي المتنقل C-Arm لغرف العمليات",
+      },
+    ],
+    featured: true,
+  },
+
+  // ── 7. ULTRASOUND (الموجات فوق الصوتية - السونار) ──────────────────────
+  {
+    id: "ultrasound-systems",
+    category: "radiology",
+    categoryLabel: "Ultrasound",
+    modality: "ultrasound",
+    modalityLabel: "Ultrasound",
+    modalityLabelAr: "الموجات فوق الصوتية (السونار)",
+    name: "Diagnostic Ultrasound Systems (Sonography & Doppler)",
+    nameAr: "أنظمة أشعة الموجات فوق الصوتية (السونار والدوبلر)",
+    tagline: "Safe, Fast, Non-Invasive Real-Time Soft Tissue & Doppler Imaging",
+    taglineAr: "تقنية آمنة وسريعة وغير جراحية للتصوير الفوري للأنسجة الرخوة وتدفق الدم",
+    overview: "Ultrasound (sonography) is essential in medical diagnostics because it is a safe, fast, and non-invasive technique that relies on high-frequency sound waves instead of X-rays, visualizing soft tissues and organ motion in real time. It delivers radiation-free safety for pregnancy monitoring and pediatrics, live guidance for biopsies and fluid aspiration, clear soft-tissue detail, Doppler blood-flow evaluation, and faster, more accessible, lower-cost exams—with many scans taking around 30 minutes.",
+    overviewAr: "أشعة الموجات فوق الصوتية (السونار) مهمة جدًا في التشخيص الطبي لأنها تقنية آمنة وسريعة وغير جراحية تعتمد على موجات صوتية عالية التردد بدل الأشعة السينية، وتُظهر الأنسجة الرخوة وحركة الأعضاء في الوقت الفعلي. تتميز بأمان عالٍ بلا إشعاع لمتابعة الحمل والأطفال، وتصوير فوري وحركي لتقييم صمامات القلب وتوجيه الإبر، ووضوح الأنسجة الرخوة، وتقييم تدفق الدم (الدوبلر)، وتوافر وسرعة وتكلفة أقل حيث تستغرق كثير من فحوصاتها نحو 30 دقيقة.",
+    description: "High-frequency ultrasound systems for safe, radiation-free real-time soft tissue visualization, organ motion evaluation, and Doppler blood-flow assessment.",
+    descriptionAr: "أنظمة موجات فوق صوتية عالية التردد لتصوير آمن بدون إشعاع للأنسجة الرخوة وحركة الأعضاء وتدفق الدم (الدوبلر) في الوقت الفعلي.",
+    mainTask: "Real-time non-invasive soft tissue, obstetric, pediatric, cardiac, and Doppler vascular diagnostics.",
+    mainTaskAr: "التشخيص الفوري غير الجراحي للأنسجة الرخوة، متابعة الحمل، الأطفال، القلب، وتدفق الدم بالأوعية (الدوبلر).",
+    supplier: "Nour Medical",
+    country: "Egypt",
+    specs: [
+      { label: "Imaging Principle", value: "High-Frequency Sound Waves (Radiation-Free)", labelAr: "مبدأ التصوير", valueAr: "موجات صوتية عالية التردد (بدون إشعاع مؤين)" },
+      { label: "Imaging Mode", value: "Real-Time Dynamic Motion & Color Doppler", labelAr: "نمط التصوير", valueAr: "تصوير فوري وحركي في الوقت الفعلي مع الدوبلر" },
+      { label: "Typical Exam Duration", value: "Approx. 30 Minutes for Many Exams", labelAr: "مدة الفحص المعتادة", valueAr: "نحو 30 دقيقة لكثير من الفحوصات" },
+      { label: "Cost & Accessibility", value: "Faster, Accessible & Lower Cost vs. MRI / CT", labelAr: "التوافر والتكلفة", valueAr: "أسرع وأسهل إتاحة وأقل تكلفة من الرنين والمقطعية" },
+    ],
+    features: [
+      "Radiation-Free Safety: Uses no ionizing radiation, making it a primary choice for pregnancy monitoring, fetal growth assessment, and pediatric imaging.",
+      "Real-Time Dynamic Imaging: Displays internal body structures moment by moment, ideal for evaluating heart valves and motion and guiding needles during biopsies or fluid aspiration.",
+      "Soft Tissue Clarity: Reveals details of organs and fluids that may not appear clearly on standard X-rays.",
+      "Blood Flow Assessment (Doppler): Measures blood velocity and direction to help detect narrowing, blockages, or clots in arteries and veins (such as carotid arteries in the neck or limb vessels).",
+      "Accessibility, Speed & Lower Cost: Typically faster, more widely available, and more cost-effective than MRI or CT, with many exams taking around 30 minutes.",
+    ],
+    featuresAr: [
+      "أمان عالٍ بلا إشعاع: لا تستخدم إشعاعًا مؤينًا، ولذلك تُعد خيارًا أساسيًا لمتابعة الحمل وتقييم نمو الجنين، وكذلك للأطفال.",
+      "تصوير فوري وحركي: تعرض ما يحدث داخل الجسم لحظة بلحظة، وهو ما يفيد في تقييم صمامات القلب والحركة وتوجيه الإبر أثناء سحب العينات (الخزعات) أو شفط السوائل.",
+      "وضوح الأنسجة الرخوة: تكشف تفاصيل الأعضاء والسوائل التي قد لا تظهر بوضوح في الأشعة السينية العادية.",
+      "تقييم تدفق الدم (الدوبلر): تقيس سرعة واتجاه الدم للمساعدة في اكتشاف التضيقات أو الانسدادات أو الجلطات في الشرايين والأوردة (مثل الشرايين السباتية في الرقبة أو أوعية الأطراف).",
+      "توافر وسرعة وتكلفة أقل: عادةً ما تكون أسرع وأسهل في الإتاحة وأقل تكلفة مقارنة بالرنين المغناطيسي أو الأشعة المقطعية، وتستغرق كثير من فحوصاتها نحو 30 دقيقة.",
+    ],
+    clinicalApplications: [
+      "Radiation-free safety: Pregnancy monitoring, fetal growth assessment, and pediatric imaging.",
+      "Real-time dynamic imaging: Heart valve & motion evaluation, and needle guidance for biopsies or fluid aspiration.",
+      "Soft tissue clarity: Detailed visualization of internal organs and fluids beyond standard X-rays.",
+      "Doppler blood flow assessment: Measuring blood velocity and direction to detect stenosis, blockages, or clots in carotid and limb vessels.",
+      "Fast, accessible diagnostics: Lower cost than MRI or CT, with many exams completed in around 30 minutes.",
+    ],
+    clinicalApplicationsAr: [
+      "أمان عالٍ بلا إشعاع: لا تستخدم إشعاعًا مؤينًا، ولذلك تُعد خيارًا أساسيًا لمتابعة الحمل وتقييم نمو الجنين، وكذلك للأطفال.",
+      "تصوير فوري وحركي: تقييم صمامات القلب والحركة وتوجيه الإبر أثناء سحب العينات (الخزعات) أو شفط السوائل.",
+      "وضوح الأنسجة الرخوة: تكشف تفاصيل الأعضاء والسوائل التي قد لا تظهر بوضوح في الأشعة السينية العادية.",
+      "تقييم تدفق الدم (الدوبلر): قياس سرعة واتجاه الدم لاكتشاف التضيقات أو الانسدادات أو الجلطات في الشرايين والأوردة (مثل الشرايين السباتية أو أوعية الأطراف).",
+      "توافر وسرعة وتكلفة أقل: أسرع وأسهل في الإتاحة وأقل تكلفة مقارنة بالرنين المغناطيسي أو الأشعة المقطعية، وتستغرق كثير من فحوصاتها نحو 30 دقيقة.",
+    ],
+    image: `${BASE}images/products/ultrasound-system-01.png`,
+    gallery: [
+      {
+        src: `${BASE}images/products/ultrasound-system-01.png`,
+        alt: "Cart-based diagnostic ultrasound system with dual displays and color Doppler",
+        altAr: "جهاز موجات فوق صوتية (سونار) بشاشتين وتصوير دوبلر ملون",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-02.jpg`,
+        alt: "Clinician operating a diagnostic ultrasound system during examination",
+        altAr: "طبيب يشغل جهاز الموجات فوق الصوتية أثناء الفحص",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-03.jpg`,
+        alt: "Cart-based ultrasound system with multiple transducer probes",
+        altAr: "جهاز سونار تشخيصي مزود بمجموعة مجسات (بروب) متعددة",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-04.jpg`,
+        alt: "Ultrasound transducer probe held over the imaging control console",
+        altAr: "مجس الموجات فوق الصوتية أعلى لوحة التحكم الخاصة بالجهاز",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-05.png`,
+        alt: "Compact portable ultrasound console displaying a fetal scan",
+        altAr: "جهاز سونار مدمج يعرض فحصًا للجنين",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-06.jpg`,
+        alt: "Fetal ultrasound scan showing real-time pregnancy monitoring",
+        altAr: "صورة سونار لمتابعة الحمل وتقييم نمو الجنين في الوقت الفعلي",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-07.jpg`,
+        alt: "Real-time clinical ultrasound examination of a patient",
+        altAr: "فحص سريري فوري باستخدام جهاز الموجات فوق الصوتية",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-08.jpg`,
+        alt: "Diagnostic ultrasound examination room setup",
+        altAr: "تجهيز غرفة فحص الموجات فوق الصوتية (السونار)",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-09.jpg`,
+        alt: "Compact ultrasound workstation with external high-resolution monitor",
+        altAr: "محطة عمل سونار مدمجة مع شاشة عرض عالية الدقة",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-10.jpg`,
+        alt: "Ultrasound system console with probes, thermal printer, and Doppler display",
+        altAr: "وحدة تحكم جهاز سونار مزودة بمجسات وطابعة حرارية وشاشة دوبلر",
+      },
+      {
+        src: `${BASE}images/products/ultrasound-system-11.jpg`,
+        alt: "Portable laptop-style ultrasound system showing color Doppler imaging",
+        altAr: "جهاز سونار محمول يعرض تصوير تدفق الدم بالدوبلر الملون",
+      },
+    ],
+    featured: true,
+  },
+
+  // ── 8. ECO (رسم القلب - ECO) ───────────────────────────────────────────
+  {
+    id: "eco-systems",
+    category: "radiology",
+    categoryLabel: "ECO",
+    modality: "eco",
+    modalityLabel: "ECO",
+    modalityLabelAr: "رسم القلب (ECO)",
+    name: "Electrocardiography Systems (ECO)",
+    nameAr: "جهاز الرسم التخطيطي للقلب (ECO)",
+    tagline: "Fast, Painless, Radiation-Free Cardiac Electrical Activity Assessment",
+    taglineAr: "تقييم سريع وآمن للنشاط الكهربائي للقلب بدون ألم أو إشعاع",
+    overview: "The electrocardiography (ECO) system is one of the fastest and most important initial diagnostic tests for evaluating the heart's electrical activity, capturing the signals that regulate the heartbeat within just a few minutes without pain or radiation. It helps detect arrhythmias, diagnose heart attacks and ischemia, assess chest pain and related symptoms, and identify indirect signs of structural or inflammatory heart conditions.",
+    overviewAr: "يُعد جهاز الرسم التخطيطي للقلب (ECO) من أسرع وأهم الفحوصات الأولية لتقييم النشاط الكهربائي للقلب، لأنه يلتقط الإشارات التي تنظم النبض خلال دقائق معدودة دون ألم أو إشعاع. يساعد في كشف اضطرابات النظم القلبي، وتشخيص الجلطات ونقص التروية، وتقييم ألم الصدر والأعراض المرافقة، ورصد العلامات غير المباشرة للبنية والالتهابات.",
+    description: "Fast, painless, radiation-free electrocardiography (ECO) systems capturing cardiac electrical signals in minutes.",
+    descriptionAr: "أجهزة الرسم التخطيطي للقلب (ECO) لالتقاط الإشارات الكهربائية للقلب خلال دقائق معدودة دون ألم أو إشعاع.",
+    mainTask: "Rapid initial assessment of cardiac rhythm, ischemia, chest pain symptoms, and electrical abnormalities.",
+    mainTaskAr: "الفحص الأولي السريع لنظم القلب، الجلطات ونقص التروية، ألم الصدر، والاضطرابات الكهربائية.",
+    supplier: "Nour Medical",
+    country: "Egypt",
+    specs: [
+      { label: "Diagnostic Target", value: "Cardiac Electrical Activity & Rhythm", labelAr: "هدف الفحص", valueAr: "النشاط الكهربائي ونظم القلب" },
+      { label: "Exam Duration", value: "A Few Minutes (Fast Initial Test)", labelAr: "مدة الفحص", valueAr: "دقائق معدودة (فحص أولي سريع)" },
+      { label: "Safety & Comfort", value: "Painless & Radiation-Free", labelAr: "الأمان والراحة", valueAr: "بدون ألم أو إشعاع" },
+      { label: "Primary Output", value: "Multi-Lead Waveform & Rhythm Tracing", labelAr: "المخرجات الأساسية", valueAr: "تخطيط موجي متعدد القنوات لنشاط القلب" },
+    ],
+    features: [
+      "Detecting Cardiac Arrhythmias: Identifies fast, slow, or irregular heartbeats (such as atrial fibrillation or ventricular tachycardia).",
+      "Diagnosing Heart Attacks & Ischemia: Helps detect current or prior myocardial infarction and reveals indicators of coronary artery narrowing or blockage.",
+      "Evaluating Chest Pain & Associated Symptoms: Links symptoms—such as palpitations, dizziness, fainting, or shortness of breath—to immediate electrical abnormalities.",
+      "Identifying Indirect Structural & Inflammatory Signs: May indicate enlargement of heart chambers, cardiomyopathy, or pericarditis and myocarditis.",
+    ],
+    featuresAr: [
+      "كشف اضطرابات النظم القلبي: يحدد سرعة النبض أو بطأه وعدم انتظامه (مثل الرجفان الأذيني أو التسارع البطيني).",
+      "تشخيص الجلطات ونقص التروية: يساعد في رصد النوبة القلبية الحالية أو السابقة، ويكشف مؤشرات قد تدل على ضيق أو انسداد الشرايين التاجية.",
+      "تقييم ألم الصدر والأعراض المرافقة: يربط الأعراض—مثل الخفقان، الدوخة، الإغماء، أو ضيق التنفس—بوجود خلل كهربائي فوري.",
+      "رصد علامات غير مباشرة للبنية والالتهابات: قد يلمّح إلى تضخم غرف القلب، أو اعتلال العضلة، أو التهاب التامور وعضلة القلب.",
+    ],
+    clinicalApplications: [
+      "Arrhythmia detection: Atrial fibrillation, ventricular tachycardia, bradycardia, and irregular rhythms.",
+      "Ischemia & myocardial infarction: Current or previous heart attack detection and coronary artery narrowing indicators.",
+      "Chest pain & symptom triage: Palpitations, dizziness, fainting (syncope), and shortness of breath.",
+      "Structural & inflammatory screening: Indirect signs of chamber enlargement, cardiomyopathy, pericarditis, and myocarditis.",
+    ],
+    clinicalApplicationsAr: [
+      "كشف اضطرابات النظم القلبي: سرعة النبض أو بطأه وعدم انتظامه مثل الرجفان الأذيني أو التسارع البطيني.",
+      "تشخيص الجلطات ونقص التروية: رصد النوبة القلبية الحالية أو السابقة ومؤشرات ضيق أو انسداد الشرايين التاجية.",
+      "تقييم ألم الصدر والأعراض المرافقة: الخفقان، الدوخة، الإغماء، أو ضيق التنفس.",
+      "رصد علامات غير مباشرة للبنية والالتهابات: تضخم غرف القلب، اعتلال العضلة، أو التهاب التامور وعضلة القلب.",
+    ],
+    image: `${BASE}images/products/eco-system-01.jpg`,
+    gallery: [
+      {
+        src: `${BASE}images/products/eco-system-01.jpg`,
+        alt: "Cart-mounted digital ECO electrocardiography system with waveform display",
+        altAr: "جهاز رسم قلب رقمي (ECO) مثبت على عربة متنقلة مع شاشة عرض الموجات",
+      },
+      {
+        src: `${BASE}images/products/eco-system-02.jpg`,
+        alt: "Cardiac waveform and rhythm monitoring display in a clinical setting",
+        altAr: "شاشة مراقبة موجات ونظم القلب داخل بيئة سريرية",
+      },
+      {
+        src: `${BASE}images/products/eco-system-03.jpg`,
+        alt: "Cart-based cardiac imaging and diagnostic console with transducers",
+        altAr: "منصة تشخيص وتصوير قلبي متنقلة مزودة بمجسات متعددة",
+      },
+      {
+        src: `${BASE}images/products/eco-system-04.jpg`,
+        alt: "12-lead cardiac rhythm printout tracing",
+        altAr: "مخطط مطبوع لنشاط القلب الكهربائي عبر القنوات المتعددة",
+      },
+      {
+        src: `${BASE}images/products/eco-system-05.jpg`,
+        alt: "Diagram illustrating cardiac electrical signal capture and ECO monitoring",
+        altAr: "رسم توضيحي لطريقة التقاط الإشارات الكهربائية للقلب وتخطيطها",
+      },
+      {
+        src: `${BASE}images/products/eco-system-06.jpg`,
+        alt: "Illustration of stress cardiac monitoring on a treadmill",
+        altAr: "رسم توضيحي لفحص رسم القلب بالمجهود",
+      },
+      {
+        src: `${BASE}images/products/eco-system-07.jpg`,
+        alt: "Clinician preparing chest electrodes during a resting ECO exam",
+        altAr: "طبيب يضع أقطاب فحص رسم القلب على صدر المريض",
+      },
+      {
+        src: `${BASE}images/products/eco-system-08.jpg`,
+        alt: "Portable ECO recorder connected to patient chest leads",
+        altAr: "جهاز رسم قلب محمول متصل بأقطاب الفحص الصدرية",
+      },
+      {
+        src: `${BASE}images/products/eco-system-09.jpg`,
+        alt: "Patient undergoing a clinical cardiac examination",
+        altAr: "فحص قلبي سريري للمريض باستخدام المجس وجهاز التشخيص",
       },
     ],
     featured: true,

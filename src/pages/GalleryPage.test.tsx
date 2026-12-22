@@ -15,7 +15,11 @@ describe('GalleryPage Component', () => {
     );
 
     // Verify main header and clean white background styling
-    expect(html).toContain('Field Operations &amp; Photo Gallery');
+    expect(html).toContain('Field Operations &amp; Media Gallery');
+    expect(html).toContain('Featured Videos');
+    expect(html).toContain('Photo Archive');
+    expect(html).toContain('Nour Medical Ramadan Iftar Gathering 2026');
+    expect(html).toContain('eftar-ramadan-2026-poster.jpg');
     expect(html).toContain('Team &amp; Staff');
     expect(html).toContain('Exhibitions &amp; Conferences');
     expect(html).not.toContain('Hospital Events &amp; Celebrations');
@@ -37,7 +41,11 @@ describe('GalleryPage Component', () => {
       </LanguageProvider>
     );
 
-    // Verify Arabic category labels
+    // Verify Arabic media gallery labels and sections
+    expect(html).toContain('سجل العمليات الميدانية ومعرض الوسائط');
+    expect(html).toContain('الفيديوهات المميزة');
+    expect(html).toContain('أرشيف الصور');
+    expect(html).toContain('حفل إفطار شركة نور للهندسة الطبية — رمضان ٢٠٢٦');
     expect(html).toContain('فريق العمل والمهندسون');
     expect(html).toContain('المعارض والمؤتمرات');
     expect(html).not.toContain('الفعاليات والتسليمات');

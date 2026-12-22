@@ -140,4 +140,80 @@ describe('ProductsPage Component', () => {
     expect(html).not.toContain('أمريكا — GE HealthCare');
     expect(html).not.toContain('الصين — Senno Vision');
   });
+
+  it('renders Ultrasound filter, bilingual content, and all 11 uploaded images', () => {
+    const enHtml = renderToString(
+      <LanguageProvider defaultLocale="en">
+        <MemoryRouter initialEntries={['/products']}>
+          <ProductsPage />
+        </MemoryRouter>
+      </LanguageProvider>
+    );
+
+    expect(enHtml).toContain('Ultrasound');
+    expect(enHtml).toContain('Diagnostic Ultrasound Systems (Sonography &amp; Doppler)');
+    expect(enHtml).toContain('high-frequency sound waves instead of X-rays');
+
+    const arHtml = renderToString(
+      <LanguageProvider defaultLocale="ar">
+        <MemoryRouter initialEntries={['/products']}>
+          <ProductsPage />
+        </MemoryRouter>
+      </LanguageProvider>
+    );
+
+    expect(arHtml).toContain('الموجات فوق الصوتية (السونار)');
+    expect(arHtml).toContain('أنظمة أشعة الموجات فوق الصوتية (السونار والدوبلر)');
+    expect(arHtml).toContain('موجات صوتية عالية التردد بدل الأشعة السينية');
+
+    const expectedImages = [
+      'ultrasound-system-01.png',
+      'ultrasound-system-02.jpg',
+      'ultrasound-system-03.jpg',
+      'ultrasound-system-04.jpg',
+      'ultrasound-system-05.png',
+      'ultrasound-system-06.jpg',
+      'ultrasound-system-07.jpg',
+      'ultrasound-system-08.jpg',
+      'ultrasound-system-09.jpg',
+      'ultrasound-system-10.jpg',
+      'ultrasound-system-11.jpg',
+    ];
+    for (const img of expectedImages) {
+      expect(enHtml).toContain(img);
+      expect(arHtml).toContain(img);
+    }
+  });
+
+  it('renders ECO filter, bilingual content, and all 9 uploaded images', () => {
+    const enHtml = renderToString(
+      <LanguageProvider defaultLocale="en">
+        <MemoryRouter initialEntries={['/products']}>
+          <ProductsPage />
+        </MemoryRouter>
+      </LanguageProvider>
+    );
+
+    expect(enHtml).toContain('ECO');
+    expect(enHtml).toContain('Electrocardiography Systems (ECO)');
+    expect(enHtml).toContain('heart&#x27;s electrical activity');
+
+    const arHtml = renderToString(
+      <LanguageProvider defaultLocale="ar">
+        <MemoryRouter initialEntries={['/products']}>
+          <ProductsPage />
+        </MemoryRouter>
+      </LanguageProvider>
+    );
+
+    expect(arHtml).toContain('رسم القلب (ECO)');
+    expect(arHtml).toContain('جهاز الرسم التخطيطي للقلب (ECO)');
+    expect(arHtml).toContain('النشاط الكهربائي للقلب');
+
+    for (let i = 1; i <= 9; i++) {
+      const img = `eco-system-0${i}.jpg`;
+      expect(enHtml).toContain(img);
+      expect(arHtml).toContain(img);
+    }
+  });
 });

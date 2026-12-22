@@ -10,6 +10,8 @@ import {
 } from '../data/galleryData';
 import {
   Image as ImageIcon,
+  Film,
+  LayoutGrid,
   X,
   ChevronLeft,
   ChevronRight,
@@ -18,17 +20,30 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
+type MediaTypeFilter = 'all' | 'photos' | 'videos';
+
+const isDirectVideoFile = (url: string): boolean => /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
+
 export const GalleryPage: React.FC = () => {
   const { locale, t } = useLanguage();
   const isAr = locale === 'ar';
+  const [activeMediaType, setActiveMediaType] = useState<MediaTypeFilter>('all');
   const [activeCategory, setActiveCategory] = useState<GalleryCategoryType | 'all'>('all');
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
   const [modalImageIndex, setModalImageIndex] = useState<number>(0);
 
-  const filteredItems =
+  const categoryFilteredItems =
     activeCategory === 'all'
       ? GALLERY_DATA
       : GALLERY_DATA.filter((item) => item.category === activeCategory);
+
+  const videoItems = categoryFilteredItems.filter((item) => Boolean(item.videoUrl));
+  const photoItems = categoryFilteredItems.filter((item) => !item.videoUrl);
+
+  const showVideos =
+    activeMediaType === 'videos' || (activeMediaType === 'all' && videoItems.length > 0);
+  const showPhotos =
+    activeMediaType === 'photos' || (activeMediaType === 'all' && photoItems.length > 0);
 
   const handleSelectCard = (item: GalleryItem, initialIndex: number): void => {
     setSelectedItem(item);
@@ -96,43 +111,179 @@ export const GalleryPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="bg-white text-text-body pt-16 pb-32 min-h-[80vh]">
+      <div className="bg-white text-text-body pt-12 pb-32 min-h-[80vh]">
         <div className="container">
-          {/* Category Filter Tabs */}
-          <div className="flex items-center justify-center flex-wrap gap-2.5 mb-16">
-            {GALLERY_CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat.id;
-              const count =
-                cat.id === 'all'
-                  ? GALLERY_DATA.length
-                  : GALLERY_DATA.filter((i) => i.category === cat.id).length;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-[30px] font-mono text-sm font-semibold tracking-wide uppercase transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                    isActive
-                      ? 'border-[1.5px] border-orange-accent bg-orange-accent text-white shadow-[0_4px_14px_rgba(249,115,22,0.25)]'
-                      : 'border border-gray-light bg-white text-navy hover:border-orange-accent/50'
-                  }`}
-                >
-                  <ImageIcon size={15} />
-                  {isAr ? cat.labelAr : cat.label} ({count})
-                </button>
-              );
-            })}
+          {/* Segmented Media Type Switcher (All | Photos | Videos) */}
+          <div className="flex flex-col items-center gap-6 mb-14">
+            <div
+              role="tablist"
+              aria-label={t('gallery.title')}
+              className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-warm-white border border-gray-light shadow-[0_2px_12px_rgba(10,22,40,0.05)]"
+            >
+              {[
+                {
+                  id: 'all' as const,
+                  label: t('gallery.mediaAll'),
+                  count: categoryFilteredItems.length,
+                  Icon: LayoutGrid,
+                },
+                {
+                  id: 'videos' as const,
+                  label: t('gallery.mediaVideos'),
+                  count: videoItems.length,
+                  Icon: Film,
+                },
+                {
+                  id: 'photos' as const,
+                  label: t('gallery.mediaPhotos'),
+                  count: photoItems.length,
+                  Icon: ImageIcon,
+                },
+              ].map(({ id, label, count, Icon }) => {
+                const isActive = activeMediaType === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveMediaType(id)}
+                    className={`min-h-[44px] px-5 sm:px-6 py-2.5 rounded-xl font-body text-sm sm:text-base font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-accent focus-visible:ring-offset-1 ${
+                      isActive
+                        ? 'bg-navy text-white shadow-[0_6px_18px_rgba(10,22,40,0.2)]'
+                        : 'bg-transparent text-navy hover:bg-white/80 hover:text-orange-accent'
+                    }`}
+                  >
+                    <Icon size={17} className={isActive ? 'text-orange-accent' : 'text-navy/70'} />
+                    <span>{label}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full font-mono text-xs font-bold ${
+                        isActive ? 'bg-white/15 text-orange-accent' : 'bg-gray-light/70 text-navy/80'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Category Filter Tabs */}
+            <div className="flex items-center justify-center flex-wrap gap-2.5">
+              {GALLERY_CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat.id;
+                const count =
+                  cat.id === 'all'
+                    ? GALLERY_DATA.length
+                    : GALLERY_DATA.filter((i) => i.category === cat.id).length;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-mono text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-200 flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-accent ${
+                      isActive
+                        ? 'border-[1.5px] border-orange-accent bg-orange-accent text-white shadow-[0_4px_14px_rgba(249,115,22,0.25)]'
+                        : 'border border-gray-light bg-white text-navy hover:border-orange-accent/50'
+                    }`}
+                  >
+                    {isAr ? cat.labelAr : cat.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Media Grid of Topic Cards */}
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-6 sm:gap-8">
-            {filteredItems.map((item) => (
-              <GalleryCard
-                key={item.id}
-                item={item}
-                onSelect={(selected, initialIndex) => handleSelectCard(selected, initialIndex)}
-              />
-            ))}
-          </div>
+          {/* ── FEATURED VIDEOS SECTION ────────────────────────── */}
+          {showVideos && (
+            <section
+              aria-labelledby="gallery-videos-heading"
+              className={showPhotos ? 'mb-16 pb-16 border-b border-gray-light' : ''}
+            >
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="w-11 h-11 rounded-xl bg-navy text-orange-accent flex items-center justify-center shrink-0 shadow-sm">
+                    <Film size={20} />
+                  </div>
+                  <div className="min-w-0">
+                    <h2
+                      id="gallery-videos-heading"
+                      className="font-heading text-2xl sm:text-3xl font-bold text-navy leading-tight flex items-center gap-2.5 flex-wrap"
+                    >
+                      <span>{t('gallery.videosSectionTitle')}</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-orange-subtle text-orange-accent font-mono text-xs font-bold">
+                        {videoItems.length}
+                      </span>
+                    </h2>
+                    <p className="font-body text-sm sm:text-base text-navy/80 mt-1">
+                      {t('gallery.videosSectionSubtitle')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {videoItems.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+                  {videoItems.map((item) => (
+                    <GalleryCard
+                      key={item.id}
+                      item={item}
+                      onSelect={(selected, initialIndex) => handleSelectCard(selected, initialIndex)}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="p-10 rounded-2xl bg-warm-white border border-dashed border-gray-light text-center">
+                  <div className="w-12 h-12 rounded-full bg-white border border-gray-light text-navy/60 flex items-center justify-center mx-auto mb-3">
+                    <Film size={20} />
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-navy mb-1">
+                    {t('gallery.noVideosTitle')}
+                  </h3>
+                  <p className="font-body text-sm text-navy/75">
+                    {t('gallery.noVideosDesc')}
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* ── PHOTO ARCHIVE SECTION ──────────────────────────── */}
+          {showPhotos && (
+            <section aria-labelledby="gallery-photos-heading">
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="w-11 h-11 rounded-xl bg-orange-subtle text-orange-accent flex items-center justify-center shrink-0 border border-orange-accent/20">
+                    <ImageIcon size={20} />
+                  </div>
+                  <div className="min-w-0">
+                    <h2
+                      id="gallery-photos-heading"
+                      className="font-heading text-2xl sm:text-3xl font-bold text-navy leading-tight flex items-center gap-2.5 flex-wrap"
+                    >
+                      <span>{t('gallery.photosSectionTitle')}</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-warm-white border border-gray-light text-navy font-mono text-xs font-bold">
+                        {photoItems.length}
+                      </span>
+                    </h2>
+                    <p className="font-body text-sm sm:text-base text-navy/80 mt-1">
+                      {t('gallery.photosSectionSubtitle')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-6 sm:gap-8">
+                {photoItems.map((item) => (
+                  <GalleryCard
+                    key={item.id}
+                    item={item}
+                    onSelect={(selected, initialIndex) => handleSelectCard(selected, initialIndex)}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Modal Lightbox for Image / Video (Enhanced Multi-Photo Viewer) */}
@@ -163,15 +314,29 @@ export const GalleryPage: React.FC = () => {
               >
               {/* Media Container with Next / Prev Overlay */}
               {selectedItem.videoUrl ? (
-                <div className="relative pb-[56.25%] h-0 overflow-hidden bg-black">
-                  <iframe
-                    src={`${selectedItem.videoUrl}?autoplay=1`}
-                    title={selectedItem.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="absolute top-0 left-0 w-full h-full border-none"
-                  />
-                </div>
+                isDirectVideoFile(selectedItem.videoUrl) ? (
+                  <div className="relative w-full bg-navy-dark flex items-center justify-center p-2 sm:p-4 max-h-[65vh]">
+                    <video
+                      key={selectedItem.videoUrl}
+                      src={selectedItem.videoUrl}
+                      poster={selectedItem.image}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="max-w-full max-h-[60vh] w-auto h-auto rounded-lg shadow-2xl object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative pb-[56.25%] h-0 overflow-hidden bg-black">
+                    <iframe
+                      src={`${selectedItem.videoUrl}?autoplay=1`}
+                      title={selectedItem.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="absolute top-0 left-0 w-full h-full border-none"
+                    />
+                  </div>
+                )
               ) : (
                 <div className="relative w-full h-[clamp(260px,48vh,460px)] overflow-hidden bg-navy flex items-center justify-center p-3 sm:p-5">
                   <img
@@ -263,7 +428,7 @@ export const GalleryPage: React.FC = () => {
                   </span>
                   <span className="font-mono text-sm text-navy font-medium flex items-center gap-1.5">
                     <MapPin size={14} className="text-orange-accent" />
-                    {isAr && selectedItem.locationAr ? selectedItem.locationAr : selectedItem.location} · <Calendar size={14} className="text-orange-accent" /> {selectedItem.date}
+                    {isAr && selectedItem.locationAr ? selectedItem.locationAr : selectedItem.location} · <Calendar size={14} className="text-orange-accent" /> {isAr && selectedItem.dateAr ? selectedItem.dateAr : selectedItem.date}
                   </span>
                 </div>
 
