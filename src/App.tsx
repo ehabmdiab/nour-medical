@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { PageLayout } from './components/templates/PageLayout';
 import { HomePage } from './pages/HomePage';
@@ -11,7 +11,8 @@ import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { Cinematic3DLoader } from './components/organisms/Cinematic3DLoader';
 import { LoaderContext } from './context/LoaderContext';
-import { LanguageProvider } from './i18n';
+import { LanguageProvider, useLanguage } from './i18n';
+import { usePageSeo } from './hooks/usePageSeo';
 
 // Scroll to top on route change
 const ScrollToTop: React.FC = () => {
@@ -23,16 +24,14 @@ const ScrollToTop: React.FC = () => {
 };
 
 const RoutedApp: React.FC = () => {
-  const [showLoader, setShowLoader] = useState<boolean>(true);
+  const [showLoader, setShowLoader] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return sessionStorage.getItem('nour_loader_dismissed') !== 'true';
+  });
   const { pathname } = useLocation();
-  const previousPathname = useRef(pathname);
+  const { locale } = useLanguage();
 
-  useEffect(() => {
-    if (previousPathname.current !== pathname) {
-      previousPathname.current = pathname;
-      setShowLoader(true);
-    }
-  }, [pathname]);
+  usePageSeo(pathname, locale);
 
   const handleLoaderComplete = useCallback(() => {
     if (typeof window !== 'undefined') {

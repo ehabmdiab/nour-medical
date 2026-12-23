@@ -1,0 +1,24 @@
+{
+  "name": "Nour Medical — Healthcare Technology",
+  "short_name": "Nour Medical",
+  "description": "Diagnostic imaging systems, radiology engineering, maintenance services, and spare parts across Egypt.",
+  "start_url": "/nour-medical/",
+  "scope": "/nour-medical/",
+  "display": "standalone",
+  "background_color": "#0A1628",
+  "theme_color": "#1F3868",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/nour-medical/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/nour-medical/nour-medical-mark.png",
+      "sizes": "75x54",
+      "type": "image/png"
+    }
+  ]
+}

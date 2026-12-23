@@ -1,0 +1,50 @@
+# Nour Medical Company
+
+> Healthcare technology and diagnostic imaging engineering company in Egypt (est. 2015), specializing in turnkey radiology equipment supply, preventive & corrective maintenance, annual maintenance contracts (AMC), and spare parts from Cairo.
+
+## Overview
+- **Legal / Brand Name:** Nour Medical Company (شركة نور للهندسة الطبية)
+- **Established:** 2015
+- **Head Office:** No. 30 Misr Helwan Agricultural St., Maadi, Cairo, Egypt
+- **Technical Support Center & Warehouse:** 1,400 m² spare parts facility in Cairo, Egypt
+- **Languages:** English (`en`) and Arabic (`ar`)
+- **Chairman:** Eng. Sayed Awad
+- **General Manager:** Eng. Ahmed Hafez
+- **Director of Finance & Admin:** Prof. Gehan Awad
+- **Email:** marketing@nourmedical.com
+- **Phone:** +20 2 25267173 / +20 2 25267175
+- **Mobile:** +20 102 351 5373 / +20 100 736 1255
+- **Website:** https://ehabmdiab.github.io/nour-medical/
+
+## Core Diagnostic Imaging Modalities
+- **Cath-Lab Systems:** Interventional cardiovascular & angiography suites
+- **MRI Systems:** Superconducting 1.5T / 3.0T wide-bore zero-boiloff MRI systems
+- **CT Scanners:** Multi-slice diagnostic CT scanners (64 / 128 / 256 slice) with low-dose iterative reconstruction
+- **Digital Radiography (DR):** Ceiling-suspended and floor-mounted suites with wireless CsI flat panel detectors
+- **X-Ray Systems:** Room-based general radiography solutions
+- **Mobile Surgical C-Arm:** High-definition flat-panel intraoperative fluoroscopy
+- **Ultrasound (Sonography & Doppler):** Safe, radiation-free, real-time soft tissue and Doppler blood-flow imaging
+- **ECO (Electrocardiography):** Fast, painless, radiation-free cardiac electrical activity assessment
+
+## Authorized Global Partners
+- **Lonwin Medical Systems (China)** — Superconducting MRI systems
+- **SinoVision (China)** — Multi-slice diagnostic CT scanners
+- **Radmedix (USA)** — Digital radiography acquisition & display systems
+- **InnoCare (Taiwan)** — Wireless flat-panel DR detectors
+- **Angell (China)** — Mobile surgical C-Arm & 3D radiography systems
+
+## Engineering Services
+- Turnkey radiology department planning, shielding, installation & commissioning
+- Preventive and corrective maintenance for imported MRI, CT, Cath-Lab, DR, X-Ray, and C-Arm systems
+- Annual Maintenance Contracts (AMC) for hospitals and diagnostic centers across Egypt
+- Genuine spare parts supply from our 1,400 m² Cairo warehouse
+
+## Canonical Pages
+- [Home](https://ehabmdiab.github.io/nour-medical/): Company overview, 3D imaging experience, and core capabilities
+- [Products](https://ehabmdiab.github.io/nour-medical/products): Full catalog of MRI, CT, DR, X-Ray, Cath-Lab, C-Arm, Ultrasound, and ECO systems
+- [Services](https://ehabmdiab.github.io/nour-medical/services): Technical maintenance, AMC contracts, and Cairo spare parts facility
+- [About](https://ehabmdiab.github.io/nour-medical/about): Corporate profile, executive leadership, and engineering team
+- [Clients](https://ehabmdiab.github.io/nour-medical/clients): Hospitals and diagnostic centers served across Egypt
+- [Suppliers](https://ehabmdiab.github.io/nour-medical/suppliers): Authorized international technology partners
+- [Media Gallery](https://ehabmdiab.github.io/nour-medical/gallery): Photos and videos from scientific seminars, team gatherings, and events
+- [Contact](https://ehabmdiab.github.io/nour-medical/contact): Request technical consultation, quotations, or maintenance support
